@@ -19,7 +19,7 @@ from dataclasses import asdict, dataclass
 
 import numpy as np
 
-from .config import OUT
+from .config import MONTECARLO, dossier
 
 _G = {}
 
@@ -264,14 +264,13 @@ def issues(runs):
 
 
 def sauver(res: dict, nom: str):
-    OUT.mkdir(exist_ok=True)
-    f = OUT / f"mc_{nom}.json"
+    f = dossier(MONTECARLO) / f"mc_{nom}.json"
     f.write_text(json.dumps(res, ensure_ascii=False), encoding="utf-8")
     return f
 
 
 def charger(nom: str):
-    return json.loads((OUT / f"mc_{nom}.json").read_text(encoding="utf-8"))
+    return json.loads((MONTECARLO / f"mc_{nom}.json").read_text(encoding="utf-8"))
 
 
 def configs_contrefactuelles(cfg, mode="ajout"):

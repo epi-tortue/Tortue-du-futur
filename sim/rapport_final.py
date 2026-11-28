@@ -1,5 +1,5 @@
 """Rapport final : Monte-Carlo, contrefactuels, tableau P1–P28, histoire la plus probable,
-récits « et si », comparaison de saison, chauffage. Écrit out/rapport_<date>.md."""
+récits « et si », comparaison de saison, chauffage. Écrit out/rapports/rapport_<date>.md."""
 from __future__ import annotations
 
 import copy
@@ -9,7 +9,9 @@ from collections import Counter
 from . import carte, journal as JB, report
 from . import rapport_mc as RM
 from . import montecarlo as MC
-from .config import OUT
+import os
+
+from .config import RAPPORTS, dossier
 from .journal import FINS
 
 
@@ -21,7 +23,8 @@ def _tout(cfg, etat="validee"):
 
 
 def _rel(f):
-    return str(f).replace(str(OUT) + "\\", "").replace(str(OUT) + "/", "").replace("\\", "/")
+    """Chemin de f relatif au dossier du rapport (liens et images du Markdown)."""
+    return os.path.relpath(f, RAPPORTS).replace("\\", "/")
 
 
 def MC_PROCESSUS(cfg):
@@ -30,8 +33,8 @@ def MC_PROCESSUS(cfg):
 
 
 def inclure(nom: str, titre: str | None = None) -> list[str]:
-    """Contenu d'un fichier Markdown de out/ (étude séparée), titres décalés d'un niveau ; [] s'il manque."""
-    f = OUT / nom
+    """Contenu d'un fichier Markdown de out/rapports/ (étude séparée), titres décalés d'un niveau ; [] s'il manque."""
+    f = RAPPORTS / nom
     if not f.exists():
         return []
     lignes = f.read_text(encoding="utf-8").splitlines()
@@ -71,7 +74,7 @@ def generer(cfg, n_runs, n_cf, chemin_env, ete=True, journal=print):
     t_debut = time.time()
     et = cfg["mission"]["start"][:10].replace("-", "")
     date = cfg["mission"]["start"][:10]
-    OUT.mkdir(exist_ok=True)
+    dossier(RAPPORTS)
     R = {}
 
     # 1–3. Tous les Monte-Carlo du rapport, dans un seul pool de processus (mêmes graines et mêmes résultats
@@ -166,7 +169,7 @@ def generer(cfg, n_runs, n_cf, chemin_env, ete=True, journal=print):
     journal("[6/7] Récits « et si je ne le résous pas ? » (P1–P28)")
     recits = {}
     for pid in ctx.reg["problemes"]:
-        f, _ = story.recit_et_si(ctx, cfg, pid, base, dossier=f"histoires_{et}")
+        f, _ = story.recit_et_si(ctx, cfg, pid, base, sous_dossier=f"histoires_{et}")
         recits[pid] = f
 
     # 7. chauffage (question B) et rapport
@@ -311,7 +314,7 @@ def generer(cfg, n_runs, n_cf, chemin_env, ete=True, journal=print):
           f"- Durée totale : {(time.time() - t_debut) / 60:.1f} min ({MC_PROCESSUS(cfg)} processus) ; "
           + ", ".join(f"{k.replace('_', ' ')} {v:.0f} s" for k, v in chrono.items()) + "."]
     L += inclure(f"optimisation_{et}.md", "Optimisations (résultats identiques au bit près)")
-    f = OUT / f"rapport_{et}.md"
+    f = RAPPORTS / f"rapport_{et}.md"
     f.write_text("\n".join(L), encoding="utf-8")
     journal(f"Rapport : {f}")
     return 0

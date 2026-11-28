@@ -30,7 +30,7 @@ from sim import config as C, journal, montecarlo as MC, report
 warnings.filterwarnings("ignore")
 
 from sim import carte, chauffage  # noqa: E402
-from sim.config import DATA, OUT  # noqa: E402
+from sim.config import DATA, MISSIONS, OUT, dossier  # noqa: E402
 
 
 _CFG = {}
@@ -148,6 +148,50 @@ def cmd_simuler(args, cfg):
     return 0
 
 
+def cmd_ardupilot(args, cfg):
+    """Une mission entière pilotée par ArduPilot SITL (Rover, cadre bateau) [H79]."""
+    import json
+    from sim import story
+    from sim import run as R
+    from sim.ardupilot_sitl import PiloteSITL
+    if args.jours:
+        cfg["mission"]["max_days"] = args.jours
+    if args.instance is not None:
+        cfg["ardupilot"]["instance"] = args.instance
+    graine = args.graine if args.graine is not None else cfg["simulation"]["graine"]
+    ctx = story.Contexte(chemin_grille())
+    nom = f"mission_sitl_{args.etiquette or etiquette(cfg)}_g{graine}"
+    sim_ = None
+    pilote = None
+    try:
+        pilote = PiloteSITL(cfg, None, OUT / "ardupilot" / nom)
+        sim_ = R.Simulation(cfg, ctx.env, ctx.cote, graine=graine, jeu=ctx.jeu(cfg, args.jeu), densites=ctx.dens,
+                            registre_yaml=ctx.reg, dt=cfg["simulation"]["dt_dynamique_s"], pilote_sitl=pilote)
+        pilote.coque = sim_.coque
+        pilote.rng.seed(graine ^ 0x5171)
+        print(f"Mission pilotée par ArduPilot SITL ({cfg['ardupilot'].get('version', '')}), départ "
+              f"{cfg['mission']['start'][:10]}, graine {graine}, au plus {cfg['mission']['max_days']} jours")
+        r = sim_.executer()
+    finally:
+        if pilote is not None:
+            pilote.fermer()
+    r.stats["ardupilot"] = pilote.resume()
+    print(f"Fin : {r.fin} au jour {r.jours:.1f} ; devenir : {r.issue_physique}")
+    res = {"sitl": dict(fin=r.fin, jours=round(r.jours, 2), issue=r.issue_physique,
+                        dist_nm=round(r.stats["dist_parcourue_nm"], 1), ardupilot=r.stats["ardupilot"])}
+    if args.comparer:
+        r0 = ctx.rejouer(cfg, graine, args.jeu, dt=cfg["simulation"]["dt_dynamique_s"])
+        res["modele_rapide"] = dict(fin=r0.fin, jours=round(r0.jours, 2), issue=r0.issue_physique,
+                                    dist_nm=round(r0.stats["dist_parcourue_nm"], 1))
+        print(f"Même graine, modèle rapide : {r0.fin} au jour {r0.jours:.1f} ; devenir : {r0.issue_physique}")
+    f = dossier(MISSIONS) / f"{nom}.json"
+    f.write_text(json.dumps(res, indent=1, ensure_ascii=False, default=str))
+    print("  ", f)
+    for f in _sorties_run(cfg, r, nom, f"Mission du {cfg['mission']['start'][:10]} — ArduPilot SITL"):
+        print("  ", f)
+    return 0
+
+
 def cmd_chauffage(args, cfg):
     from sim import story
     chauffage.analyser(cfg, story.Contexte(chemin_grille()))
@@ -233,7 +277,7 @@ def cmd_recits(args, cfg):
     print(report.courbes_run(cfg, r, f"histoire_probable_{et}_courbes", titre))
     print(journal.journal_de_bord(cfg, r, f"histoire_probable_{et}_journal", titre, ctxt))
     for pid in ctx.reg["problemes"]:
-        print(story.recit_et_si(ctx, cfg, pid, base, dossier=f"histoires_{et}")[0])
+        print(story.recit_et_si(ctx, cfg, pid, base, sous_dossier=f"histoires_{et}")[0])
     return 0
 
 
@@ -273,7 +317,8 @@ def cmd_peche(args, cfg):
 def main(argv=None):
     argv = list(sys.argv[1:] if argv is None else argv)
     commandes = {"donnees", "etat", "controle", "simuler", "chauffage", "montecarlo", "contrefactuels",
-                 "calibration", "histoire", "rapport", "recits", "effets", "profil", "annees", "peche"}
+                 "calibration", "histoire", "rapport", "recits", "effets", "profil", "annees", "peche",
+                 "ardupilot"}
     if not any(a in commandes for a in argv):
         argv = ["rapport"] + argv
     p = argparse.ArgumentParser(description="Simulateur de mission Epi'Tortue")
@@ -313,13 +358,18 @@ def main(argv=None):
     pr.add_argument("--nom", default="profil")
     commun(sub.add_parser("annees"))
     commun(sub.add_parser("peche"))
+    a = commun(sub.add_parser("ardupilot", help="mission entière pilotée par ArduPilot SITL"))
+    a.add_argument("--jours", type=float, default=None, help="limiter la durée simulée (jours)")
+    a.add_argument("--instance", type=int, default=None, help="instance SITL (missions en parallèle : 0, 1, 2…)")
+    a.add_argument("--comparer", action="store_true", help="rejouer aussi la même graine avec le modèle rapide")
     args = p.parse_args(argv)
     cfg = appliquer_start(C.charger(getattr(args, "config_sous", None) or args.config), getattr(args, "start", None))
     _CFG["cfg"] = cfg
     fn = {"donnees": cmd_donnees, "etat": cmd_etat, "controle": cmd_controle, "simuler": cmd_simuler,
           "chauffage": cmd_chauffage, "montecarlo": cmd_montecarlo, "contrefactuels": cmd_contrefactuels,
           "calibration": cmd_calibration, "histoire": cmd_histoire, "rapport": cmd_rapport,
-          "recits": cmd_recits, "effets": cmd_effets, "profil": cmd_profil, "annees": cmd_annees, "peche": cmd_peche}[args.cmd]
+          "recits": cmd_recits, "effets": cmd_effets, "profil": cmd_profil, "annees": cmd_annees, "peche": cmd_peche,
+          "ardupilot": cmd_ardupilot}[args.cmd]
     return fn(args, cfg)
 
 

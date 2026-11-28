@@ -31,7 +31,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from sim import config as C  # noqa: E402
 from sim import taches as T  # noqa: E402
-from sim.config import DATA, OUT, RACINE  # noqa: E402
+from sim.config import DATA, MISSIONS, MONTECARLO, OUT, RACINE, RAPPORTS  # noqa: E402
 
 CONFIGS = RACINE / "configs"
 ORIGINAL = RACINE / "config.yaml"
@@ -130,8 +130,8 @@ def afficher_tache(tid: str, cle: str):
     _bloc()
 
 
-def markdown_avec_images(texte: str, base: Path = OUT):
-    """Markdown du rapport : les images (chemins relatifs à out/) sont affichées par st.image, les liens
+def markdown_avec_images(texte: str, base: Path = RAPPORTS):
+    """Markdown du rapport : les images (chemins relatifs au dossier du rapport) sont affichées par st.image, les liens
     vers les cartes HTML restent des liens."""
     import re
     pos = 0
@@ -282,25 +282,25 @@ def page_resultats():
     st.header("Résultats")
     t_mission, t_mc, t_pb, t_rapport = st.tabs(["Mission", "Monte-Carlo", "P1–P28 et solutions", "Rapport"])
     with t_mission:
-        cartes = sorted(OUT.glob("*_carte.html"), key=lambda p: -p.stat().st_mtime)
+        cartes = sorted(MISSIONS.glob("*_carte.html"), key=lambda p: -p.stat().st_mtime)
         if not cartes:
             st.caption("Aucune mission simulée : onglet « Lancer ».")
         else:
             nom = st.selectbox("Mission", [c.name[:-len("_carte.html")] for c in cartes])
             import streamlit.components.v1 as components
-            components.html((OUT / f"{nom}_carte.html").read_text(encoding="utf-8"), height=560)
-            figure(OUT / f"{nom}_courbes.png", "Énergie, vitesse, état de mer, largeur de la boîte Codac")
-            j = OUT / f"{nom}_journal.md"
+            components.html((MISSIONS / f"{nom}_carte.html").read_text(encoding="utf-8"), height=560)
+            figure(MISSIONS / f"{nom}_courbes.png", "Énergie, vitesse, état de mer, largeur de la boîte Codac")
+            j = MISSIONS / f"{nom}_journal.md"
             if j.exists():
                 with st.expander("Journal de bord", expanded=False):
                     st.markdown(j.read_text(encoding="utf-8"))
     with t_mc:
-        fichiers = sorted(OUT.glob("mc_reference_*.json"), key=lambda p: -p.stat().st_mtime)
+        fichiers = sorted(MONTECARLO.glob("mc_reference_*.json"), key=lambda p: -p.stat().st_mtime)
         if not fichiers:
             st.caption("Aucun Monte-Carlo : onglet « Lancer ».")
         else:
             f = st.selectbox("Monte-Carlo", [x.name for x in fichiers])
-            fj = OUT / f
+            fj = MONTECARLO / f
             et = f[len("mc_reference_"):-len(".json")]
             cles = list(charger_json(fj))
             cols = st.columns(len(cles))
@@ -312,9 +312,9 @@ def page_resultats():
                     f"| {k} | {ic(v)} |" for k, v in sorted(iss.items(), key=lambda x: -x[1][0])))
             for pre, leg in (("mc_issues_", "Issues"), ("mc_issues_toutvalide_", "Issues, tout validé"),
                              ("mc_jours_", "Jour de fin"), ("mc_positions_", "Positions finales")):
-                figure(OUT / f"{pre}{et}.png", leg)
+                figure(MONTECARLO / f"{pre}{et}.png", leg)
     with t_pb:
-        ref = sorted(OUT.glob("mc_cf_ajout_*.json"), key=lambda p: -p.stat().st_mtime)
+        ref = sorted(MONTECARLO.glob("mc_cf_ajout_*.json"), key=lambda p: -p.stat().st_mtime)
         if not ref:
             st.caption("Lancer un rapport complet pour obtenir le tableau P1–P28 et la valeur des solutions.")
         else:
@@ -322,10 +322,10 @@ def page_resultats():
             st.caption(f"Rapport du {et}")
             tableau_problemes_et_solutions(et)
     with t_rapport:
-        rapports = sorted(OUT.glob("rapport_*.md"), key=lambda p: -p.stat().st_mtime)
+        rapports = sorted(RAPPORTS.glob("rapport_*.md"), key=lambda p: -p.stat().st_mtime)
         if rapports:
             r = st.selectbox("Rapport", [x.name for x in rapports])
-            texte = (OUT / r).read_text(encoding="utf-8")
+            texte = (RAPPORTS / r).read_text(encoding="utf-8")
             st.download_button("Télécharger", texte, file_name=r)
             markdown_avec_images(texte)
         else:
@@ -357,7 +357,7 @@ def _tableaux(et: str, mtime: float):
 
 
 def tableau_problemes_et_solutions(et):
-    f = OUT / f"mc_cf_retrait_{et}.json"
+    f = MONTECARLO / f"mc_cf_retrait_{et}.json"
     t_pb, t_sol = _tableaux(et, f.stat().st_mtime if f.exists() else 0.0)
     st.subheader("Problèmes P1–P28 (configuration actuelle)")
     st.markdown(t_pb)
@@ -365,9 +365,9 @@ def tableau_problemes_et_solutions(et):
     st.markdown(t_sol)
     c1, c2 = st.columns(2)
     with c1:
-        figure(OUT / f"valeur_ajout_{et}.png")
+        figure(MONTECARLO / f"valeur_ajout_{et}.png")
     with c2:
-        figure(OUT / f"valeur_retrait_{et}.png")
+        figure(MONTECARLO / f"valeur_retrait_{et}.png")
 
 
 # ---------------------------------------------------------------------------
@@ -425,7 +425,7 @@ def page_comparer():
     c2.metric(f"B — {paire['B']['nom']}", ic(MC.bootstrap(rb, succes)))
     c3.metric("B − A (apparié)", ic(MC.bootstrap_diff(ra, rb, succes)))
     nom = f"cmp_{paire['A']['etiquette']}"
-    f = OUT / f"{nom}.png"
+    f = MONTECARLO / f"{nom}.png"
     if not f.exists():
         RM.figure_comparaison(ra, rb, (f"A — {paire['A']['nom']}", f"B — {paire['B']['nom']}"), nom,
                               "Issues de la mission : A contre B")
@@ -433,8 +433,8 @@ def page_comparer():
     c1, c2 = st.columns(2)
     for col, k in ((c1, "A"), (c2, "B")):
         with col:
-            figure(OUT / f"mc_positions_{paire[k]['etiquette']}.png", f"Positions finales — {paire[k]['nom']}")
-            figure(OUT / f"mc_jours_{paire[k]['etiquette']}.png", f"Jour de fin — {paire[k]['nom']}")
+            figure(MONTECARLO / f"mc_positions_{paire[k]['etiquette']}.png", f"Positions finales — {paire[k]['nom']}")
+            figure(MONTECARLO / f"mc_jours_{paire[k]['etiquette']}.png", f"Jour de fin — {paire[k]['nom']}")
 
 
 # ---------------------------------------------------------------------------
@@ -499,8 +499,8 @@ def page_histoire():
             carte.carte_folium(cfg, r, f"{nom}_carte", "Mode histoire")
             report.courbes_run(cfg, r, f"{nom}_courbes", "Mode histoire")
             import streamlit.components.v1 as components
-            components.html((OUT / f"{nom}_carte.html").read_text(encoding="utf-8"), height=520)
-            figure(OUT / f"{nom}_courbes.png")
+            components.html((MISSIONS / f"{nom}_carte.html").read_text(encoding="utf-8"), height=520)
+            figure(MISSIONS / f"{nom}_courbes.png")
 
 
 # ---------------------------------------------------------------------------

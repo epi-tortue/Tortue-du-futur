@@ -9,7 +9,7 @@ Expérience : même scénario, deux routes, MÊME calage du taux de rencontre (l
 celle de la route de la mission, via `calibration.route_reference`). Sans cette précaution, le calage
 suivrait la route et compenserait l'effet qu'on veut mesurer.
 
-    python main.py peche [--runs N]       -> out/peche_<date>.md et .json
+    python main.py peche [--runs N]       -> out/rapports/peche_<date>.md et .json
 """
 from __future__ import annotations
 
@@ -18,7 +18,7 @@ import json
 
 from . import montecarlo as MC
 from . import rapport_mc as RM
-from .config import OUT
+from .config import RAPPORTS, dossier
 
 CAPTURE = ("capture", "perdu_filet")
 
@@ -71,9 +71,8 @@ def etudier(cfg, chemin_env, n_runs=200, journal=print) -> str:
           "Historique cité : 9–10 captures sur ≈ 30 tentatives (≈ 32 %). Si la route côtière s'en approche, "
           "l'écart venait de la route ; l'écart restant est porté par `rencontres.facteur_rencontre` "
           "(risks.yaml, défaut 1, H73). Ne le recaler que si un écart reste inexpliqué par une donnée."]
-    OUT.mkdir(exist_ok=True)
-    f = OUT / f"peche_{et}.md"
+    f = dossier(RAPPORTS) / f"peche_{et}.md"
     f.write_text("\n".join(L), encoding="utf-8")
-    (OUT / f"peche_{et}.json").write_text(json.dumps(out, ensure_ascii=False), encoding="utf-8")
+    (RAPPORTS / f"peche_{et}.json").write_text(json.dumps(out, ensure_ascii=False), encoding="utf-8")
     journal(f"Étude pêche : {f}")
     return str(f)

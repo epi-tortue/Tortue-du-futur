@@ -7,7 +7,7 @@ Chaque correction garde l'ancien comportement comme option. On part de l'ancien 
   - les mêmes, départ d'été ;
   - le classement des solutions (perte de P(arrivée) quand on retire Sx d'un bateau tout validé).
 
-    python main.py effets [--runs N] [--runs-cf N]      -> out/effets_<date>.md
+    python main.py effets [--runs N] [--runs-cf N]      -> out/rapports/effets_<date>.md
 """
 from __future__ import annotations
 
@@ -16,7 +16,7 @@ import time
 
 from . import montecarlo as MC
 from . import rapport_mc as RM
-from .config import DATA, OUT
+from .config import DATA, RAPPORTS, dossier
 
 # (identifiant, libellé, surcharges qui RÉTABLISSENT l'ancien comportement)
 CORRECTIONS = [
@@ -85,7 +85,7 @@ def mesurer(cfg, n_runs, n_cf, chemin_env, journal=print) -> dict:
 
 
 def etudier(cfg, n_runs, n_cf, chemins: dict, journal=print) -> str:
-    """chemins : {"2deg": Path, "1deg": Path ou None}. Écrit out/effets_<date>.md et retourne son chemin."""
+    """chemins : {"2deg": Path, "1deg": Path ou None}. Écrit out/rapports/effets_<date>.md et retourne son chemin."""
     et = cfg["mission"]["start"][:10].replace("-", "")
     etapes = [("Ancien modèle (avant corrections)", config_etape(cfg, 0), chemins["2deg"])]
     for i, (_, lib, _) in enumerate(CORRECTIONS):
@@ -132,11 +132,10 @@ def etudier(cfg, n_runs, n_cf, chemins: dict, journal=print) -> str:
         r = AE.comparer(cfg, ctx, d)
         L += ["", f"**Départ {d[:10]} ({nom_s})**", ""] + AE.tableau(r)
         journal(f"  S8 {nom_s} : " + ", ".join(f"{k} {v['arrivees']}/{v['n']}" for k, v in r.items()))
-    OUT.mkdir(exist_ok=True)
-    f = OUT / f"effets_{et}.md"
+    f = dossier(RAPPORTS) / f"effets_{et}.md"
     f.write_text("\n".join(L), encoding="utf-8")
     import json
-    (OUT / f"effets_{et}.json").write_text(json.dumps(
+    (RAPPORTS / f"effets_{et}.json").write_text(json.dumps(
         [{"etape": lib, "mesures": m} for (lib, _, _), m in zip(etapes, mesures)], ensure_ascii=False),
         encoding="utf-8")
     journal(f"Étude d'effets : {f}")

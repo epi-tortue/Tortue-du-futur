@@ -5,7 +5,7 @@ from datetime import datetime, timezone
 
 import numpy as np
 
-from .config import DATA, OUT
+from .config import DATA, MISSIONS, dossier
 from .geo import haversine
 
 ICONES = {3: ("red", "remove-sign"), 2: ("orange", "warning-sign"), 1: ("blue", "info-sign")}
@@ -92,7 +92,6 @@ def carte_folium(cfg: dict, r, nom: str, titre: str = "", autres: dict | None = 
         m.get_root().html.add_child(folium.Element(
             f'<div style="position:fixed;top:8px;left:50px;z-index:9999;background:white;padding:6px 10px;'
             f'border-radius:4px;font:14px sans-serif;box-shadow:0 1px 4px #999">{titre}</div>'))
-    OUT.mkdir(exist_ok=True)
-    f = OUT / f"{nom}.html"
+    f = dossier(MISSIONS) / f"{nom}.html"
     m.save(str(f))
     return str(f)

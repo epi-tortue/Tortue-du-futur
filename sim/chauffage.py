@@ -3,7 +3,7 @@ from __future__ import annotations
 
 import copy
 
-from .config import OUT
+from .config import RAPPORTS, dossier
 
 
 def analyser(cfg, ctx, journal=print):
@@ -74,7 +74,7 @@ def analyser(cfg, ctx, journal=print):
           "est sous 5 °C (charge limitée à 0,1 C) ou sous 0 °C (charge interdite). Le chauffage n'a d'intérêt que si ce "
           "volume dépasse sa propre consommation. Δ = +2 °C est l'hypothèse par défaut (batterie au fond de coque, "
           "couplée à l'eau) ; Δ négatifs = batterie plus froide que l'eau (couplage à l'air, nuit, vent)."]
-    f = OUT / f"chauffage_{et}.md"
+    f = dossier(RAPPORTS) / f"chauffage_{et}.md"
     f.write_text("\n".join(L), encoding="utf-8")
     journal(f"→ {f}")
     return str(f)

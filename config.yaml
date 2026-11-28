@@ -251,6 +251,37 @@ analyses:
   # St John's (Terre-Neuve), comme les tentatives historiques, à travers les Grands Bancs
   route_cotiere: {depart: {lat: 47.6, lon: -52.4}}
 
+# ---------------------------------------------------------------------
+# ArduPilot SITL (python main.py ardupilot) : le vrai firmware Rover pilote le bateau [H79].
+# Non utilisé par le Monte-Carlo (pas reproductible au bit près). Environ 150 à 220 fois le temps réel.
+# ---------------------------------------------------------------------
+ardupilot:
+  binaire: "~/ardupilot/build/sitl/bin/ardurover"   # ./waf configure --board sitl && ./waf rover
+  version: "Rover-4.7.3"
+  instance: 0                       # -I : ports 9002+10·I (JSON) et 5760+10·I (MAVLink)
+  coeur: auto                       # auto = un cœur physique par instance (≈ ×3) | numéro | non
+  frequence_hz: 50                  # SCHED_LOOP_RATE = SIM_RATE_HZ (minimum ArduPilot : 50)
+  speedup: 100000                   # lockstep : SITL va aussi vite que la physique répond
+  cruise_speed_ms: 1.5
+  wp_speed_ms: 3.0                  # au-dessus du possible : les gaz saturent, la gestion d'énergie décide
+  fs_ekf_action: 1                  # défaut ArduPilot : HOLD quand l'EKF perd la position (0 = rien)
+  insister_guided: true             # le calculateur de mission redemande GUIDED à chaque pas de 10 min
+  journal_severite_max: 4           # STATUSTEXT reportés au journal de bord (4 = warning et plus grave)
+  delai_init_s: 120.0               # temps simulé laissé à l'EKF pour s'initialiser
+  delai_reponse_s: 30.0             # temps réel sans trame avant d'abandonner
+  progression: true
+  parametres_supplementaires: {}    # ex. {ATC_STR_RAT_P: 0.3}
+  physique:                         # dynamique rapide (50 Hz) [H79]
+    lacet_max_dps: 25.0             # vitesse de lacet barre toute, à u_ref
+    u_ref_ms: 1.5
+    efficacite_barre_min: 0.15      # souffle de l'hélice : un peu d'effet même à l'arrêt
+    constante_lacet_s: 2.0
+    constante_vitesse_s: 8.0        # inertie longitudinale et transversale (M ≈ 50 kg + masse ajoutée)
+    lacet_vagues_dps_hs_ref: 6.0    # perturbation de lacet par les vagues (écart-type) à hs_ref
+    hs_ref_m: 4.0
+    correlation_vagues_s: 3.0
+    mise_en_travers_dps: 4.0        # sans poussée, rotation vers le travers au vent (vent de 10 m/s)
+
 simulation:
   grille: auto                       # auto = la plus fine disponible (1° puis 2°) | 2deg | 1deg
   dt_dynamique_s: 600                # run détaillé (histoire, journal)

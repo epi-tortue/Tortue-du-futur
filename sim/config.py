@@ -17,6 +17,19 @@ RACINE = Path(__file__).resolve().parent.parent
 DATA = RACINE / "data"
 OUT = RACINE / "out"
 
+# Rangement des sorties : un sous-dossier de out/ par type de résultat.
+RAPPORTS = OUT / "rapports"        # rapport complet, études qu'il inclut (effets, années, pêche…), récits « et si »
+MISSIONS = OUT / "missions"        # une mission : carte HTML, courbes, journal de bord, bilan SITL
+MONTECARLO = OUT / "montecarlo"    # runs Monte-Carlo (mc_*.json, non suivis par git) et leurs figures
+CONTROLE = OUT / "controle"        # figures de contrôle des données (vent, vagues, courants, pêche)
+PROFILS = OUT / "profils"          # profilage (cProfile)
+
+
+def dossier(d: Path) -> Path:
+    """Crée le dossier de sortie au besoin et le renvoie."""
+    d.mkdir(parents=True, exist_ok=True)
+    return d
+
 
 def charger(chemin: str | Path | None = None, **surcharges) -> dict:
     chemin = Path(chemin) if chemin else RACINE / "config.yaml"

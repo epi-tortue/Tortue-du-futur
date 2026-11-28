@@ -8,7 +8,7 @@ from __future__ import annotations
 import copy
 from datetime import datetime, timezone
 
-from .config import OUT
+from .config import RAPPORTS, dossier
 from .journal import FINS, ISSUES, date_fr, lignes_fin, pos
 
 REPONSES = {"o": "validee", "oui": "validee", "v": "validee", "validee": "validee", "validée": "validee",
@@ -77,12 +77,11 @@ def _recit_depuis(r, t_depuis, n_max_jours=60):
     return L
 
 
-def recit_et_si(ctx: Contexte, cfg, pid, runs, dossier="histoires"):
+def recit_et_si(ctx: Contexte, cfg, pid, runs, sous_dossier="histoires"):
     P = ctx.reg["problemes"][pid]
     s = P["solutions"][0]
     rep, n = choisir_run(runs, pid)
-    (OUT / dossier).mkdir(parents=True, exist_ok=True)
-    f = OUT / dossier / f"{pid}.md"
+    f = dossier(RAPPORTS / sous_dossier) / f"{pid}.md"
     L = [f"# {pid} — {P['titre']} : et si je ne le résous pas ?", ""]
     if rep is None:
         L += [f"{pid} n'est survenu dans aucun des {len(runs)} runs du Monte-Carlo (probabilité < {1 / len(runs):.1%} "

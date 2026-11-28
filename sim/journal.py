@@ -5,7 +5,7 @@ from datetime import datetime, timezone
 
 import numpy as np
 
-from .config import OUT
+from .config import MISSIONS, dossier
 
 MODES = {"normal": "route vers l'arrivée", "degrade": "mode dégradé (cap fixe ENE, puissance réduite)",
          "sans_cap": "attente (aucun cap fiable, moteur coupé)", "black-out": "black-out (batterie vide)",
@@ -122,7 +122,6 @@ def journal_de_bord(cfg: dict, r, nom: str, titre: str, contexte: str = "") -> s
         if lj:
             L += lj + [""]
     L += lignes_fin(r)
-    OUT.mkdir(exist_ok=True)
-    f = OUT / f"{nom}.md"
+    f = dossier(MISSIONS) / f"{nom}.md"
     f.write_text("\n".join(L), encoding="utf-8")
     return str(f)

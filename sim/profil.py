@@ -1,6 +1,6 @@
 """Profilage (cProfile) d'une mission seule et d'un petit Monte-Carlo, dans un seul processus.
 
-    python main.py profil            -> out/profil.txt (les fonctions les plus coûteuses)
+    python main.py profil            -> out/profils/profil.txt (les fonctions les plus coûteuses)
 """
 from __future__ import annotations
 
@@ -10,7 +10,7 @@ import io
 import pstats
 import time
 
-from .config import OUT
+from .config import PROFILS, dossier
 
 
 def _tout_valide(cfg):
@@ -55,7 +55,6 @@ def profiler(cfg, chemin_env, n_mc=8, n_lignes=25, nom="profil") -> str:
     petit_mc()
     sorties.insert(0, f"Petit Monte-Carlo sans profileur : {time.perf_counter() - t0:.2f} s "
                       f"({2 * n_mc} missions, grille {chemin_env})\n")
-    OUT.mkdir(exist_ok=True)
-    f = OUT / f"{nom}.txt"
+    f = dossier(PROFILS) / f"{nom}.txt"
     f.write_text("\n\n".join(sorties), encoding="utf-8")
     return str(f)
