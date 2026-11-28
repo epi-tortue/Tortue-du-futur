@@ -21,7 +21,11 @@ def carte_folium(cfg: dict, r, nom: str, titre: str = "", autres: dict | None = 
     from folium.plugins import HeatMap
 
     tr = r.traj
-    m = folium.Map(location=[50, -32], zoom_start=4, tiles="CartoDB positron")
+    fond = cfg.get("carte", {})
+    m = folium.Map(location=[50, -32], zoom_start=4,
+                   tiles=fond.get("fond_url", "https://server.arcgisonline.com/ArcGIS/rest/services/"
+                                              "Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}"),
+                   attr=fond.get("fond_attribution", "Tiles &copy; Esri, HERE, Garmin, OpenStreetMap contributors"))
     if (DATA / "gfw.npz").exists():
         z = np.load(DATA / "gfw.npz")
         mois = {datetime.fromtimestamp(t, timezone.utc).strftime("%Y-%m") for t in tr["t"][::20]}
