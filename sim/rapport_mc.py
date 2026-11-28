@@ -10,7 +10,7 @@ import matplotlib.pyplot as plt  # noqa: E402
 import numpy as np  # noqa: E402
 
 from . import montecarlo as MC  # noqa: E402
-from .config import OUT  # noqa: E402
+from .config import MONTECARLO, dossier  # noqa: E402
 from .journal import FINS  # noqa: E402
 
 # palette de référence (dataviz) : ordre fixe ; gris pour « autres »
@@ -61,7 +61,7 @@ def figure_issues(runs, nom, titre):
     ax.set_xlim(0, min(100, 100 * hi.max() + 12))
     _style(ax)
     ax.set_title(titre, fontsize=11, color=ENCRE, loc="left")
-    f = OUT / f"{nom}.png"
+    f = dossier(MONTECARLO) / f"{nom}.png"
     fig.savefig(f, dpi=120)
     plt.close(fig)
     return str(f)
@@ -86,7 +86,7 @@ def figure_comparaison(runs_a, runs_b, noms, nom, titre):
     ax.legend(fontsize=8, frameon=False, loc="lower right")
     _style(ax)
     ax.set_title(titre, fontsize=11, color=ENCRE, loc="left")
-    f = OUT / f"{nom}.png"
+    f = dossier(MONTECARLO) / f"{nom}.png"
     fig.savefig(f, dpi=120)
     plt.close(fig)
     return str(f)
@@ -106,7 +106,7 @@ def figure_jours(runs, nom, titre):
     for s in ("top", "right"):
         ax.spines[s].set_visible(False)
     ax.set_title(titre + f" — médiane {np.median(j):.0f} j", fontsize=11, color=ENCRE, loc="left")
-    f = OUT / f"{nom}.png"
+    f = dossier(MONTECARLO) / f"{nom}.png"
     fig.savefig(f, dpi=120)
     plt.close(fig)
     return str(f)
@@ -134,7 +134,7 @@ def figure_positions_finales(cfg, runs, nom, titre):
     _decor(ax, cfg, terre, cadre)
     ax.legend(loc="lower right", fontsize=8, frameon=True)
     ax.set_title(titre + " — positions en fin de mission (traits gris : trajectoires)", fontsize=11, loc="left")
-    f = OUT / f"{nom}.png"
+    f = dossier(MONTECARLO) / f"{nom}.png"
     fig.savefig(f, dpi=110)
     plt.close(fig)
     return str(f)
@@ -156,7 +156,7 @@ def figure_valeur_solutions(gains: dict, nom, titre, xlabel):
     ax.set_xlabel(xlabel, color=ENCRE2, fontsize=9)
     _style(ax)
     ax.set_title(titre, fontsize=11, color=ENCRE, loc="left")
-    f = OUT / f"{nom}.png"
+    f = dossier(MONTECARLO) / f"{nom}.png"
     fig.savefig(f, dpi=120)
     plt.close(fig)
     return str(f)

@@ -94,7 +94,7 @@ Les valeurs marquées *jugement* sont les premières à remettre en question.
 
 Chaque correction garde l'ancien comportement comme option de configuration. Leur effet, mesuré sur les
 mêmes graines en les activant une à une, figure dans le rapport (section « Effet des corrections ») et dans
-`out/effets_<date>.md` (`python main.py effets`).
+`out/rapports/effets_<date>.md` (`python main.py effets`).
 
 | Id | Hypothèse | Valeur | Justification |
 |---|---|---|---|
@@ -106,3 +106,9 @@ mêmes graines en les activant une à une, figure dans le rapport (section « Ef
 | H76 | Années de météo | `donnees.annees` = 2024, 2025, 2026 ; même jour de départ chaque année ; grille à 2° pour toutes ; pêche GFW : même mois du calendrier pour les années sans données | Une seule année de météo confond l'aléa météo et l'incertitude du modèle. Trois années ne donnent qu'un ordre de grandeur de la variabilité d'une année à l'autre. La pêche varie surtout avec la saison et les quotas : reprendre le même mois d'une autre année est une approximation (**jugement**). |
 | H77 | Icebergs (si des données sont fournies) | densité d'observations dans un rayon de 100 km et à ± 15 jours ; largeur de choc = longueur de l'iceberg (milieu de la classe de taille IIP) ; issue d'un choc : coule 50 %, voie d'eau 40 %, sans dégât 10 % | Module **désactivé par défaut** (H08) : les observations 2026 ne sont pas en libre accès. Rayon, fenêtre et issues : **jugement**, à revoir avec les données. Format du fichier : README. |
 | H78 | Mode d'arrondi du processeur | arrondi au plus proche partout ; vers le haut seulement pendant les calculs Codac (`sim/arrondi.py`) | `import codac` met le processeur en arrondi vers le haut et ne le rétablit pas (sa bibliothèque d'intervalles en a besoin pour garantir ses bornes). Tout le simulateur calculait donc vers le haut, mais seulement après le premier import de Codac dans le processus : le premier run de chaque processus du Monte-Carlo commençait au plus proche, et son résultat dépendait de l'ordonnancement. Effet physique nul (1 ulp par opération) : c'est une correction de reproductibilité. Sur les 18 runs du test de non-régression, issues, jours et causes sont identiques avant et après. |
+
+## Couplage ArduPilot SITL (novembre 2026)
+
+| Id | Hypothèse | Valeur | Justification |
+|---|---|---|---|
+| H79 | Mission pilotée par ArduPilot SITL (`python main.py ardupilot`, `sim/ardupilot_sitl.py`) | ArduPilot Rover 4.7.3, `FRAME_CLASS 2` (bateau), backend JSON en lockstep à 50 Hz. Le calculateur de mission envoie à chaque pas de 10 min une cible GUIDED (`SET_POSITION_TARGET_GLOBAL_INT`) ou, en mode dégradé et après un bug de cap, un cap (`SET_ATTITUDE_TARGET`). Gaz saturés (`WP_SPEED` 3 m/s), la gestion d'énergie fixe la puissance ; puissance consommée = budget × gaz moyens. Dynamique rapide : vitesses de `boat.equilibre` filtrées (τ = 8 s), lacet ṙ = (δ·25°/s·min(1, u/1,5) − r)/2 s, perturbation des vagues Ornstein-Uhlenbeck (6°/s à Hs 4 m, 3 s), mise en travers au vent sans poussée [H23]. Pannes : GPS par `SIM_GPS1_ENABLE`, biais et gel du compas dans l'attitude transmise, barre bloquée (safran figé) ou de secours (½ efficacité), hélice engagée (−70 %). Veille, black-out, gel et épave : Pixhawk éteint, ancien modèle, puis redémarrage de SITL. Le modèle statistique de lacets (H72/H55) est désactivé pendant les pas pilotés : les lacets résultent du contrôleur d'ArduPilot | Constantes de lacet et de perturbation : jugement (coque de 2,35 m sans quille, à mesurer en bassin puis à recaler). Le pas où survient un black-out reste piloté jusqu'au bout (écart ≤ 10 min). Le mode n'est pas reproductible au bit près (ordonnancement des processus) et n'alimente pas le Monte-Carlo. |

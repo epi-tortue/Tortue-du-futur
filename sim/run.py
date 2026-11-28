@@ -83,8 +83,9 @@ class Simulation:
     def __init__(self, cfg: dict, env: Environnement | None = None, cote=None, p_constante: float | None = None,
                  modules: dict | None = None, graine: int | None = None, jeu=None, densites=None,
                  registre_yaml: dict | None = None, dt: float | None = None, enregistrer_tout: bool = True,
-                 champs_traj: tuple | None = None):
+                 champs_traj: tuple | None = None, pilote_sitl=None):
         self.cfg = cfg
+        self.sitl = pilote_sitl            # sim.ardupilot_sitl.PiloteSITL : ArduPilot pilote le bateau [H79]
         self.env = env or Environnement()
         self.terre, self.terre_prep = cote or charger_cote()
         from .environment import masque_cote
@@ -270,6 +271,7 @@ class Simulation:
                 lat_e, lon_e, largeur_km = self.lat, self.lon, 0.0
             mode = "normal"
             fraction = 1.0
+            cible_pos = None                                       # point visé (lat, lon), pour ArduPilot
             cap_cmd = None                                         # cap à tenir (vrai) ou None = pas de contrôle
             gouvernable = s["barre"] in ("ok", "secours")
             if self.epave:
@@ -301,6 +303,7 @@ class Simulation:
                                       "départ depuis 10 jours", epave=False, pid="P17")
                     d0 = cfg["mission"]["depart"]
                     route = float(cap_initial(lat_e, lon_e, d0["lat"], d0["lon"]))
+                    cible_pos = (d0["lat"], d0["lon"])
                 else:
                     route = None
                 if largeur_km > nav["seuil_degrade_km"] and not s["failsafe"]:
@@ -313,6 +316,7 @@ class Simulation:
                         self.ap.maj_waypoint(lat_e, lon_e)
                         la, lo = self.ap.cible_guidage(lat_e, lon_e, du_est, dv_est, v_ref, dt)
                         route = float(cap_initial(lat_e, lon_e, la, lo))
+                        cible_pos = (la, lo)
                     cap_cmd = cap_crabe_limite(route, v_ref, du_est, dv_est, nav.get("crabe_max_deg", 40.0))
                 if est is not None and est.compas_hs and not gps_ok:
                     mode = "sans_cap"
@@ -351,6 +355,14 @@ class Simulation:
                     p_mot = 0.0
             else:
                 p_mot = 0.0 if (self.epave or s["moteur_hs"] or s["chavire"]) else self.p_constante * fraction
+            # ---------------------------------------------------------------- ArduPilot SITL [H79]
+            sitl_res = None
+            if self.sitl is not None and not self.epave:
+                sitl_res = self.sitl.pas_macro(self, t, dt, mode, cap_cmd, cible_pos if mode != "degrade" else None,
+                                               p_mot, s, capt, e, cap)
+                if sitl_res is not None:
+                    p_mot = sitl_res["p_moteur"]          # puissance réellement demandée par ArduPilot
+                    cap = sitl_res["cap"]
             if s["calc"] == "ok":
                 s["p_moteur_gel"], s["cap_gel"] = p_mot, cap
 
@@ -405,7 +417,7 @@ class Simulation:
             if s["barre"] == "secours":
                 p_prop *= 0.85
             f_lacet = 1.0
-            if R is not None and not self.epave:
+            if R is not None and not self.epave and sitl_res is None:
                 if p9["modele"] == "puissance":
                     # ancien modèle [H55] : perte appliquée à la puissance, à partir d'un seuil de 3 m
                     if e["hs"] > 3.0:
@@ -428,9 +440,14 @@ class Simulation:
                         self._ev("P9", f"Mer forte (vagues {e['hs']:.1f} m) : la barre ne tient pas le cap, le "
                                  f"bateau fait des lacets de ±{sig:.0f}° (environ {100 * (1 - f_lacet):.0f} % de "
                                  f"route perdue)", "P9", 1)
-            ux, uy, vu, vv = B.equilibre(self.coque, p_prop, cap, e["vent_u"], e["vent_v"], e["courant_u"],
-                                         e["courant_v"], e["hs"], e["vague_dir_u"], e["vague_dir_v"], s["fouling"],
-                                         cfg["bateau"]["aero"]["facteur_profil_vent"])
+            if sitl_res is not None:
+                # lacets, crabe et inertie viennent de la boucle ArduPilot à 50 Hz (vitesses de fin de pas)
+                ux, uy = sitl_res["ux"], sitl_res["uy"]
+                vu, vv = sitl_res["vu"], sitl_res["vv"]
+            else:
+                ux, uy, vu, vv = B.equilibre(self.coque, p_prop, cap, e["vent_u"], e["vent_v"], e["courant_u"],
+                                             e["courant_v"], e["hs"], e["vague_dir_u"], e["vague_dir_v"], s["fouling"],
+                                             cfg["bateau"]["aero"]["facteur_profil_vent"])
             if f_lacet < 1.0 and ux > 0:
                 perdu = ux * (1.0 - f_lacet)
                 ux -= perdu
@@ -465,7 +482,10 @@ class Simulation:
                     est.predire(t, dt, v_nom, cap_lu, endormi=s["calc"] in ("veille", "eteint") and
                                 nav.get("derive_veille_max_ms", 2.5) > 0)
             # intégration de la vraie position
-            lat2, lon2 = deplacer(self.lat, self.lon, vu * dt, vv * dt)
+            if sitl_res is not None:
+                lat2, lon2 = sitl_res["lat"], sitl_res["lon"]        # position intégrée à 50 Hz
+            else:
+                lat2, lon2 = deplacer(self.lat, self.lon, vu * dt, vv * dt)
             dist_pas = haversine(self.lat, self.lon, lat2, lon2)
             if self.masque.au_large(self.lat, self.lon, lat2, lon2):
                 touche = False                      # aucune terre à moins d'une maille : test exact inutile

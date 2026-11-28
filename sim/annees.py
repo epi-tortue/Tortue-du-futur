@@ -14,7 +14,7 @@ facteurs croisés année × jeu, sans interaction séparable avec 8 runs par cas
   - hasard      : le reste (pannes et rencontres tirées au sort, à paramètres et météo fixés).
 On publie les écarts-types en points de probabilité : ils se comparent directement aux intervalles.
 
-    python main.py annees [--runs N]      -> out/annees_<date>.md et .json
+    python main.py annees [--runs N]      -> out/rapports/annees_<date>.md et .json
 """
 from __future__ import annotations
 
@@ -26,7 +26,7 @@ import numpy as np
 from . import environment as E
 from . import montecarlo as MC
 from . import rapport_mc as RM
-from .config import DATA, OUT
+from .config import DATA, RAPPORTS, dossier
 
 
 def _tout(cfg, etat="validee"):
@@ -119,10 +119,9 @@ def etudier(cfg, n_runs=200, journal=print) -> str:
           "même avec un modèle parfait ; si c'est le « modèle », il faut mieux connaître les taux de pannes "
           "(essais, retours d'expérience) avant de gagner en précision. Trois années ne donnent qu'une estimation "
           "grossière de la variabilité météo : à lire comme un ordre de grandeur."]
-    OUT.mkdir(exist_ok=True)
-    f = OUT / f"annees_{et}.md"
+    f = dossier(RAPPORTS) / f"annees_{et}.md"
     f.write_text("\n".join(L), encoding="utf-8")
-    (OUT / f"annees_{et}.json").write_text(json.dumps(
+    (RAPPORTS / f"annees_{et}.json").write_text(json.dumps(
         {"annees": annees, "n_runs": n_runs, "synthese": synth,
          "taux": {nd: {etq: {str(a): MC.bootstrap(v, succes) for a, v in d.items()} for etq, d in res[nd].items()}
                   for nd in res}}, ensure_ascii=False), encoding="utf-8")

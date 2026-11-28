@@ -8,3 +8,4 @@ __pycache__/
 *.sqlite3
 out/morris/**/runs_pannes.json.gz
 out/**/mc_*.json
+.venv/

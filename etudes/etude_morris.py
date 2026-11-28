@@ -38,12 +38,12 @@ Intervalle à 90 % de mu* par bootstrap sur les trajectoires.
 Tous les indicateurs sont calculés à partir des mêmes runs : les mesurer tous ne coûte aucun run de plus.
 
 Exemples
-  python3 etude_morris.py --plan                         # taille du plan, sans rien simuler
-  python3 etude_morris.py                                # date de config.yaml, r = 10, 25 runs/config
-  python3 etude_morris.py --start 2026-06-15 --r 20
-  python3 etude_morris.py --starts 2026-01-01,2026-04-01,2026-06-15   # plusieurs dates + moyenne
-  python3 etude_morris.py --facteurs physique --base-solutions validee
-  python3 etude_morris.py --analyser out/morris/20260101  # ré-analyse sans relancer
+  python3 etudes/etude_morris.py --plan                         # taille du plan, sans rien simuler
+  python3 etudes/etude_morris.py                                # date de config.yaml, r = 10, 25 runs/config
+  python3 etudes/etude_morris.py --start 2026-06-15 --r 20
+  python3 etudes/etude_morris.py --starts 2026-01-01,2026-04-01,2026-06-15   # plusieurs dates + moyenne
+  python3 etudes/etude_morris.py --facteurs physique --base-solutions validee
+  python3 etudes/etude_morris.py --analyser out/morris/20260101  # ré-analyse sans relancer
 
 Une étude interrompue reprend automatiquement dans le même dossier de sortie ; utiliser --etiquette
 pour démarrer une nouvelle étude avec les mêmes dates et facteurs.
@@ -64,7 +64,7 @@ from pathlib import Path
 
 import numpy as np
 
-RACINE = Path(__file__).resolve().parent
+RACINE = Path(__file__).resolve().parent.parent      # racine du projet (ce script est dans etudes/)
 sys.path.insert(0, str(RACINE))
 
 from sim import config as C          # noqa: E402

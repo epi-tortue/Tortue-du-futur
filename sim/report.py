@@ -10,7 +10,7 @@ import matplotlib.pyplot as plt  # noqa: E402
 import numpy as np  # noqa: E402
 
 from . import environment as E  # noqa: E402
-from .config import DATA, OUT  # noqa: E402
+from .config import CONTROLE, DATA, MISSIONS, dossier  # noqa: E402
 from .geo import NM, densifier_ligne, haversine  # noqa: E402
 
 
@@ -147,8 +147,7 @@ def figure_controle(cfg: dict, date: str = "2026-01-01T12:00") -> str:
                  f"{cfg['mission']['arrivee']['lat']}°N {abs(cfg['mission']['arrivee']['lon'])}°W "
                  f"(orthodromie {dist:.0f} nm). Grille {g['pas']:g}°. Tirets : lignes Microtransat Ouest/Est.",
                  fontsize=12)
-    OUT.mkdir(exist_ok=True)
-    f = OUT / f"controle_{quand:%Y%m%d_%H%M}.png"
+    f = dossier(CONTROLE) / f"controle_{quand:%Y%m%d_%H%M}.png"
     fig.savefig(f, dpi=110)
     plt.close(fig)
     return str(f)
@@ -192,7 +191,7 @@ def carte_trajectoires(cfg: dict, resultats: dict, nom: str, titre: str, fond_pe
     _decor(ax, cfg, terre, cadre)
     ax.legend(loc="lower right", fontsize=9)
     ax.set_title(titre + " (points : tous les 5 jours ; croix : fin)")
-    f = OUT / f"{nom}.png"
+    f = dossier(MISSIONS) / f"{nom}.png"
     fig.savefig(f, dpi=110)
     plt.close(fig)
     return str(f)
@@ -230,7 +229,7 @@ def courbes_run(cfg: dict, r, nom: str, titre: str) -> str:
             for ax in axs:
                 ax.axvline(datetime.fromtimestamp(ev.t, timezone.utc), color="#c53030", lw=0.6, alpha=0.6)
     axs[0].set_title(titre)
-    f = OUT / f"{nom}.png"
+    f = dossier(MISSIONS) / f"{nom}.png"
     fig.savefig(f, dpi=100)
     plt.close(fig)
     return str(f)

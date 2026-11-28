@@ -31,7 +31,7 @@ python main.py donnees --fine          # + couloir à 1° (plusieurs jours de qu
 python main.py donnees --annees        # + années de donnees.annees (2024, 2025) pour séparer météo et modèle
 python main.py etat                    # ce qui est en cache, ce qui manque, grille utilisée
 python main.py controle                # figure de contrôle : vent, vagues, courants, pêche au 01/01/2026
-python main.py --start 2026-01-01 --runs 500     # rapport complet -> out/rapport_20260101.md (≈ 8 min)
+python main.py --start 2026-01-01 --runs 500     # rapport complet -> out/rapports/rapport_20260101.md (≈ 8 min)
 python main.py histoire --start 2026-01-01       # mode histoire interactif
 python main.py simuler --graine 7                # une mission : carte HTML, courbes, journal de bord
 python main.py chauffage                         # chauffer la batterie : coût et gain
@@ -105,6 +105,33 @@ date,lat,lon,taille
 Puis `donnees.icebergs.active: true` dans `config.yaml`. Le rayon de recherche, la fenêtre de temps et les
 issues d'un choc sont dans la même section (H77).
 
+## ArduPilot SITL (mission pilotée par le vrai autopilote)
+
+`python main.py ardupilot` rejoue **une mission entière** pilotée par le firmware ArduPilot Rover (cadre bateau),
+celui du Pixhawk prévu par la doc (S12). ArduPilot tourne en SITL avec le backend JSON et notre modèle de
+coque lui sert de physique à 50 Hz, avec la vraie météo. Énergie, Codac, risques P1–P28 et journal restent ceux du
+simulateur : seuls les pas où le calculateur pilote sont délégués à ArduPilot (détail et limites : H79).
+
+```bash
+# compilation (une fois, environ 10 min ; ArduPilot >= Rover-4.7.3, sans sudo)
+git clone --depth 1 --branch Rover-4.7.3 --recurse-submodules https://github.com/ArduPilot/ardupilot ~/ardupilot
+pip install empy==3.3.4 pexpect future pymavlink        # dans le même environnement que le simulateur
+cd ~/ardupilot && ./waf configure --board sitl && ./waf rover
+
+python main.py ardupilot --graine 7                   # mission entière (plusieurs heures)
+python main.py ardupilot --graine 7 --jours 3         # essai court
+python main.py ardupilot --graine 7 --comparer        # + même graine avec le modèle rapide
+```
+
+Sorties : les mêmes que `simuler` (carte, courbes, journal de bord, préfixe `mission_sitl_`), plus
+`out/missions/mission_sitl_<date>_g<graine>.json` : temps passé dans chaque mode ArduPilot, lacet mesuré par classe de Hs
+(à comparer à H72), écart de route, erreur de l'EKF avec et sans GPS, redémarrages, messages STATUSTEXT. Le journal
+de SITL est dans `out/ardupilot/<nom>/ardurover.log`. Réglages : section `ardupilot` de `config.yaml` (chemin du
+binaire, failsafe EKF, constantes de la dynamique rapide, paramètres ArduPilot supplémentaires).
+
+Ce mode n'est **pas reproductible au bit près** et ne remplace pas le Monte-Carlo, qui garde le modèle rapide :
+SITL avance environ 150 à 220 fois plus vite que le temps réel (lockstep : aussi vite que le processeur le permet ; chaque mission est épinglée sur un cœur physique, `ardupilot.coeur`), soit environ 7 à 10 h pour 60 jours de mission. Plusieurs missions se lancent en parallèle avec `--instance 0`, `--instance 1`… (un cœur chacune, environ 250 Mo de RAM).
+
 ## Performances
 
 Rapport complet (`--runs 500`, 14 processus sur 8 cœurs physiques) : 32 min au départ, 8,2 min maintenant,
@@ -117,7 +144,14 @@ seule fois les runs communs à plusieurs étapes du rapport.
 ## Organisation
 
 ```
+main.py                 point d'entrée en ligne de commande (toutes les commandes ci-dessus)
 app.py                  interface graphique (Streamlit)
+config.yaml, risks.yaml configuration de la mission et registre P1–P28 ; HYPOTHESES.md : hypothèses chiffrées
+etudes/                 études autonomes qui importent sim/ sans modifier le projet :
+  etude_morris.py         sensibilité de Morris        python3 etudes/etude_morris.py --plan
+  etude_degradation.py    dégradation solution par solution   python3 etudes/etude_degradation.py --plan
+tests/                  tests pytest ; tests/reference_mc.json : référence de non-régression
+data/                   cache des données téléchargées (ignoré par git)
 sim/environment.py      données réelles : téléchargement, cache, années multiples, interpolation (t, lat, lon)
 sim/boat.py             bilan de forces 2D (carène Testa, vagues, fardage, dérive)
 sim/noyaux.py           noyau compilé (numba) de l'équilibre, identique au bit près à la version Python
@@ -138,4 +172,18 @@ sim/taches.py           tâches en arrière-plan de l'interface (lancement, prog
 sim/story.py            récits « et si je ne le résous pas ? », mode histoire interactif
 sim/profil.py           profilage
 sim/report.py, carte.py, journal.py, rapport_mc.py, rapport_final.py, chauffage.py   sorties
+```
+
+Les résultats sont rangés par type dans `out/` (dossiers définis dans `sim/config.py`) :
+
+```
+out/rapports/     rapport complet rapport_<date>.md, études qu'il inclut (effets, annees, peche, chauffage,
+                  optimisation) et récits « et si » histoires_<date>/P*.md
+out/missions/     une mission : <nom>_carte.html, _courbes.png, _journal.md ; bilans mission_sitl_*.json
+out/montecarlo/   runs mc_*.json (ignorés par git : trop gros) et figures mc_*.png, valeur_*.png
+out/controle/     figures de contrôle des données (python main.py controle)
+out/profils/      profilage (python main.py profil)
+out/morris/, out/degradation/   une étude par dossier <etiquette>/
+out/ardupilot/    journaux de SITL ; out/taches/ : journaux des tâches lancées depuis l'interface
+out/archive/      anciens résultats (avant H78), journaux de téléchargement, profils et diagnostics
 ```
