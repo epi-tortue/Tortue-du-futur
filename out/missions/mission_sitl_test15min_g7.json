@@ -1,0 +1,90 @@
+{
+ "sitl": {
+  "fin": "calculateur",
+  "jours": 2.06,
+  "issue": "en_mer",
+  "dist_nm": 114.8,
+  "ardupilot": {
+   "version": "Rover-4.7.3",
+   "pas_pilotes": 186,
+   "trames": 5575976,
+   "secondes_mur": 352.7,
+   "jours_pilotes": 1.29,
+   "facteur_temps_reel": 316.4,
+   "trames_par_s": 15808,
+   "demarrages": 2,
+   "refus_guided": 543,
+   "temps_mode_h": {
+    "GUIDED": 26.5,
+    "HOLD": 4.5
+   },
+   "lacet_par_hs": {
+    "1-2 m": {
+     "n": 38,
+     "lacet_deg": 7.7
+    },
+    "2-3 m": {
+     "n": 145,
+     "lacet_deg": 9.6
+    },
+    "3-4 m": {
+     "n": 3,
+     "lacet_deg": 26.7
+    }
+   },
+   "gaz_moyens": 0.8532180051324607,
+   "ecart_route_deg_moyen": 15.510132933305384,
+   "erreur_ekf_m_moyenne": 1294.7058140412869,
+   "erreur_ekf_m_sans_gps": 8831.890663909995,
+   "n_statustext": 646,
+   "statustext_premiers": [
+    "4: Flight mode change failed",
+    "4: Flight mode change failed",
+    "6: EKF3 IMU0 initialised",
+    "6: EKF3 IMU1 initialised",
+    "6: EKF3 IMU0 tilt alignment complete",
+    "6: EKF3 IMU1 tilt alignment complete",
+    "6: EKF3 IMU0 MAG0 initial yaw alignment complete",
+    "6: EKF3 IMU1 MAG0 initial yaw alignment complete",
+    "6: AHRS: EKF3 active",
+    "4: Flight mode change failed",
+    "4: Flight mode change failed",
+    "6: GPS 1: probing for u-blox at 230400 baud",
+    "6: GPS 1: detected u-blox",
+    "6: Set HOME to 51.99999 -16.00002 at 0.00m",
+    "4: Flight mode change failed",
+    "4: Flight mode change failed",
+    "4: Flight mode change failed",
+    "4: Flight mode change failed",
+    "4: Flight mode change failed",
+    "6: EKF3 IMU0 origin set",
+    "6: EKF3 IMU1 origin set",
+    "4: Flight mode change failed",
+    "4: Flight mode change failed",
+    "4: Flight mode change failed",
+    "4: Flight mode change failed",
+    "4: Flight mode change failed",
+    "4: Flight mode change failed",
+    "4: Flight mode change failed",
+    "4: Flight mode change failed",
+    "4: Flight mode change failed",
+    "6: EKF3 IMU0 is using GPS",
+    "6: EKF3 IMU1 is using GPS",
+    "4: Flight mode change failed",
+    "2: EKF failsafe cleared",
+    "6: SmartRTL Low on space!",
+    "6: SmartRTL Low on space!",
+    "6: SmartRTL Low on space!",
+    "6: SmartRTL Low on space!",
+    "6: SmartRTL Low on space!",
+    "6: SmartRTL Low on space!"
+   ]
+  }
+ },
+ "modele_rapide": {
+  "fin": "calculateur",
+  "jours": 2.13,
+  "issue": "en_mer",
+  "dist_nm": 106.7
+ }
+}

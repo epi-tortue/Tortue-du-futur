@@ -187,6 +187,8 @@ def test_route_de_reference_fixe_le_calage_de_la_peche(reg, cfg):
     cotiere = copy.deepcopy(cfg)
     cotiere["mission"]["depart"] = {"lat": 49.0, "lon": -8.5}
     cotiere["mission"]["arrivee"]["lat"], cotiere["mission"]["arrivee"]["lon"] = 47.0, -48.0
+    reg = copy.deepcopy(reg)
+    reg["calibration"]["route_reference"] = None
     libre = RK.tirer_parametres(reg, cotiere, 0, dens)
     c2 = copy.deepcopy(cotiere)
     c2["registre_surcharges"] = {"calibration": {"route_reference": {"depart": cfg["mission"]["depart"],
@@ -204,14 +206,14 @@ def test_approche_bord_sud_decalee_en_amont_de_la_derive(cfg):
     c["navigation"]["approche"]["strategie"] = "centre"
     assert Autopilote.depuis_config(c).cible_guidage(51.0, -20.0, 0.3, 0.3, 1.0, 1800) == (a["lat"], a["lon"])
     ap = Autopilote.depuis_config(cfg)
-    la, lo = ap.cible_guidage(47.0, -40.0, 0.0, 0.0, 1.0, 1800)            # loin : bord sud, sans décalage
+    la, lo = ap.cible_guidage(50.0, -30.0, 0.0, 0.0, 1.0, 1800)            # loin : bord sud, sans décalage
     assert lo == pytest.approx(a["lon"]) and la < a["lat"]
     d_centre = haversine(la, lo, a["lat"], a["lon"])
     assert d_centre == pytest.approx(0.6 * a["rayon_km"] * 1000, rel=1e-3) and d_centre < a["rayon_km"] * 1000
     for _ in range(200):                                                   # dérive établie vers le nord-est
-        la2, lo2 = ap.cible_guidage(51.5, -18.5, 0.3, 0.3, 0.8, 1800)
+        la2, lo2 = ap.cible_guidage(47.5, -45.5, 0.3, 0.3, 0.8, 1800)
     assert la2 < la and lo2 < lo                                           # point visé déplacé au sud-ouest (amont)
-    dist = haversine(51.5, -18.5, la, lo)
+    dist = haversine(47.5, -45.5, la, lo)
     assert haversine(la2, lo2, la, lo) <= 0.51 * dist                      # décalage borné (≤ moitié de la distance)
     for _ in range(200):                                                   # sans dérive, retour au bord sud
         la3, lo3 = ap.cible_guidage(51.5, -18.5, 0.0, 0.0, 0.8, 1800)

@@ -30,7 +30,9 @@ calibration:
   jeux_parametres: 25            # tirages de paramètres (incertitude épistémique) par Monte-Carlo
   # [H73] route qui sert à caler la densité de pêche de référence (H45). null = la route de la mission.
   # La fixer permet de rejouer une AUTRE route (ex. côtière) sans recaler le taux de rencontre.
-  route_reference: null          # ex. {depart: {lat: 47.0, lon: -48.0}, arrivee: {lat: 52.0, lon: -16.0}}
+  # L'historique cité part de Terre-Neuve : le calage reste sur la route ouest -> est, même si la
+  # mission est simulée dans l'autre sens.
+  route_reference: {depart: {lat: 47.0, lon: -48.0}, arrivee: {lat: 52.0, lon: -16.0}}
 
 # multiplicateurs par défaut (médiane, facteur90) relatifs à `partielle`
 multiplicateurs_defaut:          # [H46]

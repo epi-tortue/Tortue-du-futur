@@ -181,7 +181,7 @@ def generer(cfg, n_runs, n_cf, chemin_env, ete=True, journal=print):
     from . import run as RR
     import numpy as np
     cercles = []
-    lats_c = (51.2, 52.0, 53.0, 54.0)
+    lats_c = tuple(round(cfg["mission"]["arrivee"]["lat"] + d, 1) for d in (-0.8, 0.0, 1.0, 2.0))
     cfgs_c = []
     for la in lats_c:
         for k in range(6):
@@ -206,8 +206,8 @@ def generer(cfg, n_runs, n_cf, chemin_env, ete=True, journal=print):
          "donnée avec un intervalle à 90 % qui combine l'incertitude sur les paramètres (25 jeux tirés dans les "
          "priors) et le hasard des événements. Toutes les hypothèses chiffrées : `HYPOTHESES.md`.", "",
          f"Configuration : départ {cfg['mission']['depart']['lat']}°N {abs(cfg['mission']['depart']['lon'])}°W "
-         f"(≥ 40 nm avant la ligne de départ Ouest), cercle d'arrivée {cfg['mission']['arrivee']['lat']}°N "
-         f"{abs(cfg['mission']['arrivee']['lon'])}°W (25 km, ligne Est), orthodromie {tot_nm:.0f} nm ; coque Testa "
+         f"(ligne Est), cercle d'arrivée {cfg['mission']['arrivee']['lat']}°N "
+         f"{abs(cfg['mission']['arrivee']['lon'])}°W (25 km, au-delà de la ligne Ouest), orthodromie {tot_nm:.0f} nm ; coque Testa "
          f"(2,35 m, 50 kg, 273 Wc). Solutions en place : "
          + (", ".join(f"{k} = {v}" for k, v in cfg["solutions"].items() if v != "absente") or "aucune") + ".", "",
          "## 1. Réponse courte", ""]
@@ -268,13 +268,12 @@ def generer(cfg, n_runs, n_cf, chemin_env, ete=True, journal=print):
     L += ["", "## 8. Chauffer la batterie ? (question B)", "",
           f"Voir [chauffage_{et}.md](chauffage_{et}.md) (coût, gain et verdict par scénario thermique).", "",
           "## 8b. Enseignements physiques (sans pannes, S8 validée)", "",
-          "- **Le piège des derniers milles.** Près de l'Irlande, le vent et le courant portent au nord-est. Un bateau "
-          "qui arrive un peu tard ou un peu au nord du cercle est entraîné le long du plateau et ne peut pas remonter "
-          "au vent avec l'énergie d'hiver : il reste bloqué des semaines. Sensibilité au centre du cercle d'arrivée "
-          "(sur la ligne Est, 16°W ; 6 largages décalés de 6 h) :", "",
+          "- **Le piège des derniers milles.** Un bateau qui arrive à côté du cercle peut être entraîné par le vent "
+          "et le courant sans pouvoir remonter avec l'énergie d'hiver. Sensibilité à la latitude du centre du "
+          f"cercle d'arrivée ({abs(cfg['mission']['arrivee']['lon'])}°W ; 6 largages décalés de 6 h) :", "",
           "| Centre du cercle | Arrivées | Jour de fin (médiane) |", "|---|---|---|"]
     for la, arr, jm in cercles:
-        L.append(f"| {la:.1f}°N 16°W | {arr}/6 | {jm:.0f} |")
+        L.append(f"| {la:.1f}°N {abs(cfg['mission']['arrivee']['lon'])}°W | {arr}/6 | {jm:.0f} |")
     L += ["", "  → l'autopilote vise désormais par défaut le **bord sud du cercle, décalé en amont de la dérive "
           "estimée** (stratégie `navigation.approche.strategie: bord_sud`, H75) ; l'ancienne stratégie (viser le "
           "centre) reste disponible. Effet mesuré : section 11.",

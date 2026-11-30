@@ -1,0 +1,72 @@
+
+===== démarrage 1 : /home/tatat/ardupilot/build/sitl/bin/ardurover --model JSON:127.0.0.1 --speedup 100000 --defaults /mnt/c/Users/tatat/python/moi/Tortue-du-futur/out/ardupilot/mission_sitl_test15min_g7/epitortue_bateau.parm --home 52.0000000,-16.0000000,0,268.8 -I 0 --sim-address=127.0.0.1 --serial0 tcp:0 --wipe
+Setting SIM_SPEEDUP=100000.000000
+Starting SITL: JSON
+Home: 52.000000 -16.000000 alt=0.000000m hdg=268.799988
+JSON control interface set to 127.0.0.1:9002
+Starting sketch 'Rover'
+Starting SITL input
+Using Irlock at port : 9005
+bind port 5760 for SERIAL0
+SERIAL0 on TCP port 5760
+Loaded defaults from /mnt/c/Users/tatat/python/moi/Tortue-du-futur/out/ardupilot/mission_sitl_test15min_g7/epitortue_bateau.parm
+
+JSON received:
+	timestamp
+	latitude
+	longitude
+	altitude
+	imu: gyro
+	imu: accel_body
+	attitude
+	velocity
+
+bind port 5762 for SERIAL1
+SERIAL1 on TCP port 5762
+bind port 5763 for SERIAL2
+SERIAL2 on TCP port 5763
+Loaded defaults from /mnt/c/Users/tatat/python/moi/Tortue-du-futur/out/ardupilot/mission_sitl_test15min_g7/epitortue_bateau.parm
+validate_structures:538: Validating structures
+Loaded defaults from /mnt/c/Users/tatat/python/moi/Tortue-du-futur/out/ardupilot/mission_sitl_test15min_g7/epitortue_bateau.parm
+Loaded defaults from /mnt/c/Users/tatat/python/moi/Tortue-du-futur/out/ardupilot/mission_sitl_test15min_g7/epitortue_bateau.parm
+New connection on SERIAL0
+No JSON sensor message received, resending servos
+No JSON sensor message received, resending servos
+No JSON sensor message received, resending servos
+No JSON sensor message received, resending servos
+
+===== démarrage 2 : /home/tatat/ardupilot/build/sitl/bin/ardurover --model JSON:127.0.0.1 --speedup 100000 --defaults /mnt/c/Users/tatat/python/moi/Tortue-du-futur/out/ardupilot/mission_sitl_test15min_g7/epitortue_bateau.parm --home 51.4680629,-18.5105851,0,255.0 -I 0 --sim-address=127.0.0.1 --serial0 tcp:0
+Setting SIM_SPEEDUP=100000.000000
+Starting SITL: JSON
+Home: 51.468063 -18.510585 alt=0.000000m hdg=255.000000
+JSON control interface set to 127.0.0.1:9002
+Starting sketch 'Rover'
+Starting SITL input
+Using Irlock at port : 9005
+bind port 5760 for SERIAL0
+SERIAL0 on TCP port 5760
+Loaded defaults from /mnt/c/Users/tatat/python/moi/Tortue-du-futur/out/ardupilot/mission_sitl_test15min_g7/epitortue_bateau.parm
+bind port 5762 for SERIAL1
+SERIAL1 on TCP port 5762
+bind port 5763 for SERIAL2
+SERIAL2 on TCP port 5763
+Loaded defaults from /mnt/c/Users/tatat/python/moi/Tortue-du-futur/out/ardupilot/mission_sitl_test15min_g7/epitortue_bateau.parm
+
+JSON received:
+	timestamp
+	latitude
+	longitude
+	altitude
+	imu: gyro
+	imu: accel_body
+	attitude
+	velocity
+
+validate_structures:538: Validating structures
+Loaded defaults from /mnt/c/Users/tatat/python/moi/Tortue-du-futur/out/ardupilot/mission_sitl_test15min_g7/epitortue_bateau.parm
+Loaded defaults from /mnt/c/Users/tatat/python/moi/Tortue-du-futur/out/ardupilot/mission_sitl_test15min_g7/epitortue_bateau.parm
+New connection on SERIAL0
+No JSON sensor message received, resending servos
+No JSON sensor message received, resending servos
+No JSON sensor message received, resending servos
+No JSON sensor message received, resending servos

@@ -1,0 +1,1133 @@
+Étape 1 : 204 configs, 204 à calculer × 500 runs
+  20/204 configs (7 min)
+  40/204 configs (13 min)
+  60/204 configs (20 min)
+  80/204 configs (26 min)
+  100/204 configs (32 min)
+  120/204 configs (41 min)
+  140/204 configs (50 min)
+  160/204 configs (59 min)
+  180/204 configs (68 min)
+  200/204 configs (76 min)
+  204/204 configs (78 min)
+Éléments les plus influents : {'S': (['S8', 'S7', 'S17', 'S6', 'S3', 'S14', 'S9', 'S2'], ['S8', 'S19', 'S15', 'S5', 'S1', 'S13', 'S9', 'S4']), 'P': (['P12', 'P9', 'P10', 'P6', 'P25', 'P2', 'P15', 'P11'], ['P12', 'P24', 'P23', 'P17', 'P14', 'P6', 'P16', 'P13'])}
+Étape 2 : 114 configs, 114 à calculer × 500 runs
+  20/114 configs (85 min)
+  40/114 configs (93 min)
+  60/114 configs (99 min)
+  80/114 configs (106 min)
+  100/114 configs (113 min)
+  114/114 configs (117 min)
+Étapes rapides terminées en 117 min : /mnt/c/Users/tatat/python/moi/Tortue-du-futur/out/campagne/nuit/rapport.md
+Étape 3 : 40 missions SITL, 8 en parallèle
+  [1] A graine 0 : calculateur au jour 3.3 (4 min ; 2.0 h écoulées)
+  [2] C graine 0 : calculateur au jour 3.3 (4 min ; 2.0 h écoulées)
+Traceback (most recent call last):
+  File "/mnt/c/Users/tatat/python/moi/Tortue-du-futur/sim/ardupilot_sitl.py", line 343, in _recevoir
+    data, addr = self.sock.recvfrom(512)
+                 ~~~~~~~~~~~~~~~~~~^^^^^
+TimeoutError: timed out
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/mnt/c/Users/tatat/python/moi/Tortue-du-futur/etudes/etude_campagne.py", line 271, in _mission
+    r = sim.executer()
+  File "/mnt/c/Users/tatat/python/moi/Tortue-du-futur/sim/run.py", line 363, in executer
+    sitl_res = self.sitl.pas_macro(self, t, dt, mode, cap_cmd, cible_pos if mode != "degrade" else None,
+                                   p_mot, s, capt, e, cap)
+  File "/mnt/c/Users/tatat/python/moi/Tortue-du-futur/sim/ardupilot_sitl.py", line 482, in pas_macro
+    self.demarrer(sim.lat, sim.lon, cap, premier=self.proc is None and self.b.demarrages == 0, gps=gps)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/c/Users/tatat/python/moi/Tortue-du-futur/sim/ardupilot_sitl.py", line 237, in demarrer
+    self._trames_vides(int(2 * self.rate))
+    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/c/Users/tatat/python/moi/Tortue-du-futur/sim/ardupilot_sitl.py", line 386, in _trames_vides
+    nouv, addr = self._recevoir()
+                 ~~~~~~~~~~~~~~^^
+  File "/mnt/c/Users/tatat/python/moi/Tortue-du-futur/sim/ardupilot_sitl.py", line 346, in _recevoir
+    raise RuntimeError(f"ArduPilot s'est arrêté (code {self.proc.returncode}), voir "
+                       f"{self.dossier / 'ardurover.log'}")
+RuntimeError: ArduPilot s'est arrêté (code 1), voir /home/tatat/sitl_travail/nuit/P_0/ardurover.log
+  [3] P graine 0 : RuntimeError: ArduPilot s'est arrêté (code 1), voir /home/tatat/sitl_travail/nuit/P_0/ardurover.log (6 min ; 2.1 h écoulées)
+Traceback (most recent call last):
+  File "/mnt/c/Users/tatat/python/moi/Tortue-du-futur/sim/ardupilot_sitl.py", line 343, in _recevoir
+    data, addr = self.sock.recvfrom(512)
+                 ~~~~~~~~~~~~~~~~~~^^^^^
+TimeoutError: timed out
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/mnt/c/Users/tatat/python/moi/Tortue-du-futur/etudes/etude_campagne.py", line 271, in _mission
+    r = sim.executer()
+  File "/mnt/c/Users/tatat/python/moi/Tortue-du-futur/sim/run.py", line 363, in executer
+    sitl_res = self.sitl.pas_macro(self, t, dt, mode, cap_cmd, cible_pos if mode != "degrade" else None,
+                                   p_mot, s, capt, e, cap)
+  File "/mnt/c/Users/tatat/python/moi/Tortue-du-futur/sim/ardupilot_sitl.py", line 482, in pas_macro
+    self.demarrer(sim.lat, sim.lon, cap, premier=self.proc is None and self.b.demarrages == 0, gps=gps)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/c/Users/tatat/python/moi/Tortue-du-futur/sim/ardupilot_sitl.py", line 237, in demarrer
+    self._trames_vides(int(2 * self.rate))
+    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/c/Users/tatat/python/moi/Tortue-du-futur/sim/ardupilot_sitl.py", line 386, in _trames_vides
+    nouv, addr = self._recevoir()
+                 ~~~~~~~~~~~~~~^^
+  File "/mnt/c/Users/tatat/python/moi/Tortue-du-futur/sim/ardupilot_sitl.py", line 346, in _recevoir
+    raise RuntimeError(f"ArduPilot s'est arrêté (code {self.proc.returncode}), voir "
+                       f"{self.dossier / 'ardurover.log'}")
+RuntimeError: ArduPilot s'est arrêté (code 1), voir /home/tatat/sitl_travail/nuit/V_0/ardurover.log
+  [4] V graine 0 : RuntimeError: ArduPilot s'est arrêté (code 1), voir /home/tatat/sitl_travail/nuit/V_0/ardurover.log (7 min ; 2.1 h écoulées)
+Traceback (most recent call last):
+  File "/mnt/c/Users/tatat/python/moi/Tortue-du-futur/sim/ardupilot_sitl.py", line 343, in _recevoir
+    data, addr = self.sock.recvfrom(512)
+                 ~~~~~~~~~~~~~~~~~~^^^^^
+TimeoutError: timed out
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/mnt/c/Users/tatat/python/moi/Tortue-du-futur/etudes/etude_campagne.py", line 271, in _mission
+    r = sim.executer()
+  File "/mnt/c/Users/tatat/python/moi/Tortue-du-futur/sim/run.py", line 363, in executer
+    sitl_res = self.sitl.pas_macro(self, t, dt, mode, cap_cmd, cible_pos if mode != "degrade" else None,
+                                   p_mot, s, capt, e, cap)
+  File "/mnt/c/Users/tatat/python/moi/Tortue-du-futur/sim/ardupilot_sitl.py", line 482, in pas_macro
+    self.demarrer(sim.lat, sim.lon, cap, premier=self.proc is None and self.b.demarrages == 0, gps=gps)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/c/Users/tatat/python/moi/Tortue-du-futur/sim/ardupilot_sitl.py", line 237, in demarrer
+    self._trames_vides(int(2 * self.rate))
+    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/c/Users/tatat/python/moi/Tortue-du-futur/sim/ardupilot_sitl.py", line 386, in _trames_vides
+    nouv, addr = self._recevoir()
+                 ~~~~~~~~~~~~~~^^
+  File "/mnt/c/Users/tatat/python/moi/Tortue-du-futur/sim/ardupilot_sitl.py", line 346, in _recevoir
+    raise RuntimeError(f"ArduPilot s'est arrêté (code {self.proc.returncode}), voir "
+                       f"{self.dossier / 'ardurover.log'}")
+RuntimeError: ArduPilot s'est arrêté (code 1), voir /home/tatat/sitl_travail/nuit/V_P2-P_0/ardurover.log
+  [5] V_P2=P graine 0 : RuntimeError: ArduPilot s'est arrêté (code 1), voir /home/tatat/sitl_travail/nuit/V_P2-P_0/ardurover.log (7 min ; 2.1 h écoulées)
+Traceback (most recent call last):
+  File "/mnt/c/Users/tatat/python/moi/Tortue-du-futur/sim/ardupilot_sitl.py", line 343, in _recevoir
+    data, addr = self.sock.recvfrom(512)
+                 ~~~~~~~~~~~~~~~~~~^^^^^
+TimeoutError: timed out
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/mnt/c/Users/tatat/python/moi/Tortue-du-futur/etudes/etude_campagne.py", line 271, in _mission
+    r = sim.executer()
+  File "/mnt/c/Users/tatat/python/moi/Tortue-du-futur/sim/run.py", line 363, in executer
+    sitl_res = self.sitl.pas_macro(self, t, dt, mode, cap_cmd, cible_pos if mode != "degrade" else None,
+                                   p_mot, s, capt, e, cap)
+  File "/mnt/c/Users/tatat/python/moi/Tortue-du-futur/sim/ardupilot_sitl.py", line 482, in pas_macro
+    self.demarrer(sim.lat, sim.lon, cap, premier=self.proc is None and self.b.demarrages == 0, gps=gps)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/c/Users/tatat/python/moi/Tortue-du-futur/sim/ardupilot_sitl.py", line 237, in demarrer
+    self._trames_vides(int(2 * self.rate))
+    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/c/Users/tatat/python/moi/Tortue-du-futur/sim/ardupilot_sitl.py", line 386, in _trames_vides
+    nouv, addr = self._recevoir()
+                 ~~~~~~~~~~~~~~^^
+  File "/mnt/c/Users/tatat/python/moi/Tortue-du-futur/sim/ardupilot_sitl.py", line 346, in _recevoir
+    raise RuntimeError(f"ArduPilot s'est arrêté (code {self.proc.returncode}), voir "
+                       f"{self.dossier / 'ardurover.log'}")
+RuntimeError: ArduPilot s'est arrêté (code 1), voir /home/tatat/sitl_travail/nuit/V_P1-P_0/ardurover.log
+  [6] V_P1=P graine 0 : RuntimeError: ArduPilot s'est arrêté (code 1), voir /home/tatat/sitl_travail/nuit/V_P1-P_0/ardurover.log (7 min ; 2.1 h écoulées)
+Traceback (most recent call last):
+  File "/mnt/c/Users/tatat/python/moi/Tortue-du-futur/sim/ardupilot_sitl.py", line 343, in _recevoir
+    data, addr = self.sock.recvfrom(512)
+                 ~~~~~~~~~~~~~~~~~~^^^^^
+TimeoutError: timed out
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/mnt/c/Users/tatat/python/moi/Tortue-du-futur/etudes/etude_campagne.py", line 271, in _mission
+    r = sim.executer()
+  File "/mnt/c/Users/tatat/python/moi/Tortue-du-futur/sim/run.py", line 363, in executer
+    sitl_res = self.sitl.pas_macro(self, t, dt, mode, cap_cmd, cible_pos if mode != "degrade" else None,
+                                   p_mot, s, capt, e, cap)
+  File "/mnt/c/Users/tatat/python/moi/Tortue-du-futur/sim/ardupilot_sitl.py", line 482, in pas_macro
+    self.demarrer(sim.lat, sim.lon, cap, premier=self.proc is None and self.b.demarrages == 0, gps=gps)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/c/Users/tatat/python/moi/Tortue-du-futur/sim/ardupilot_sitl.py", line 237, in demarrer
+    self._trames_vides(int(2 * self.rate))
+    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/c/Users/tatat/python/moi/Tortue-du-futur/sim/ardupilot_sitl.py", line 386, in _trames_vides
+    nouv, addr = self._recevoir()
+                 ~~~~~~~~~~~~~~^^
+  File "/mnt/c/Users/tatat/python/moi/Tortue-du-futur/sim/ardupilot_sitl.py", line 346, in _recevoir
+    raise RuntimeError(f"ArduPilot s'est arrêté (code {self.proc.returncode}), voir "
+                       f"{self.dossier / 'ardurover.log'}")
+RuntimeError: ArduPilot s'est arrêté (code 1), voir /home/tatat/sitl_travail/nuit/P_S3-V_S6-V_S7-V_S8-V_S14-V_S17-V_0/ardurover.log
+  [7] P_S3=V_S6=V_S7=V_S8=V_S14=V_S17=V graine 0 : RuntimeError: ArduPilot s'est arrêté (code 1), voir /home/tatat/sitl_travail/nuit/P_S3-V_S6-V_S7-V_S8-V_S14-V_S17-V_0/ardurover.log (7 min ; 2.1 h écoulées)
+Traceback (most recent call last):
+  File "/mnt/c/Users/tatat/python/moi/Tortue-du-futur/sim/ardupilot_sitl.py", line 343, in _recevoir
+    data, addr = self.sock.recvfrom(512)
+                 ~~~~~~~~~~~~~~~~~~^^^^^
+TimeoutError: timed out
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/mnt/c/Users/tatat/python/moi/Tortue-du-futur/etudes/etude_campagne.py", line 271, in _mission
+    r = sim.executer()
+  File "/mnt/c/Users/tatat/python/moi/Tortue-du-futur/sim/run.py", line 363, in executer
+    sitl_res = self.sitl.pas_macro(self, t, dt, mode, cap_cmd, cible_pos if mode != "degrade" else None,
+                                   p_mot, s, capt, e, cap)
+  File "/mnt/c/Users/tatat/python/moi/Tortue-du-futur/sim/ardupilot_sitl.py", line 482, in pas_macro
+    self.demarrer(sim.lat, sim.lon, cap, premier=self.proc is None and self.b.demarrages == 0, gps=gps)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/c/Users/tatat/python/moi/Tortue-du-futur/sim/ardupilot_sitl.py", line 237, in demarrer
+    self._trames_vides(int(2 * self.rate))
+    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/c/Users/tatat/python/moi/Tortue-du-futur/sim/ardupilot_sitl.py", line 386, in _trames_vides
+    nouv, addr = self._recevoir()
+                 ~~~~~~~~~~~~~~^^
+  File "/mnt/c/Users/tatat/python/moi/Tortue-du-futur/sim/ardupilot_sitl.py", line 346, in _recevoir
+    raise RuntimeError(f"ArduPilot s'est arrêté (code {self.proc.returncode}), voir "
+                       f"{self.dossier / 'ardurover.log'}")
+RuntimeError: ArduPilot s'est arrêté (code 1), voir /home/tatat/sitl_travail/nuit/P_S7-V_S8-V_S17-V_0/ardurover.log
+  [8] P_S7=V_S8=V_S17=V graine 0 : RuntimeError: ArduPilot s'est arrêté (code 1), voir /home/tatat/sitl_travail/nuit/P_S7-V_S8-V_S17-V_0/ardurover.log (7 min ; 2.1 h écoulées)
+Traceback (most recent call last):
+  File "/mnt/c/Users/tatat/python/moi/Tortue-du-futur/sim/ardupilot_sitl.py", line 343, in _recevoir
+    data, addr = self.sock.recvfrom(512)
+                 ~~~~~~~~~~~~~~~~~~^^^^^
+TimeoutError: timed out
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/mnt/c/Users/tatat/python/moi/Tortue-du-futur/etudes/etude_campagne.py", line 271, in _mission
+    r = sim.executer()
+  File "/mnt/c/Users/tatat/python/moi/Tortue-du-futur/sim/run.py", line 363, in executer
+    sitl_res = self.sitl.pas_macro(self, t, dt, mode, cap_cmd, cible_pos if mode != "degrade" else None,
+                                   p_mot, s, capt, e, cap)
+  File "/mnt/c/Users/tatat/python/moi/Tortue-du-futur/sim/ardupilot_sitl.py", line 482, in pas_macro
+    self.demarrer(sim.lat, sim.lon, cap, premier=self.proc is None and self.b.demarrages == 0, gps=gps)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/c/Users/tatat/python/moi/Tortue-du-futur/sim/ardupilot_sitl.py", line 237, in demarrer
+    self._trames_vides(int(2 * self.rate))
+    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/c/Users/tatat/python/moi/Tortue-du-futur/sim/ardupilot_sitl.py", line 386, in _trames_vides
+    nouv, addr = self._recevoir()
+                 ~~~~~~~~~~~~~~^^
+  File "/mnt/c/Users/tatat/python/moi/Tortue-du-futur/sim/ardupilot_sitl.py", line 346, in _recevoir
+    raise RuntimeError(f"ArduPilot s'est arrêté (code {self.proc.returncode}), voir "
+                       f"{self.dossier / 'ardurover.log'}")
+RuntimeError: ArduPilot s'est arrêté (code 1), voir /home/tatat/sitl_travail/nuit/V_S8-P_0/ardurover.log
+  [9] V_S8=P graine 0 : RuntimeError: ArduPilot s'est arrêté (code 1), voir /home/tatat/sitl_travail/nuit/V_S8-P_0/ardurover.log (7 min ; 2.1 h écoulées)
+Traceback (most recent call last):
+  File "/mnt/c/Users/tatat/python/moi/Tortue-du-futur/sim/ardupilot_sitl.py", line 343, in _recevoir
+    data, addr = self.sock.recvfrom(512)
+                 ~~~~~~~~~~~~~~~~~~^^^^^
+TimeoutError: timed out
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/mnt/c/Users/tatat/python/moi/Tortue-du-futur/etudes/etude_campagne.py", line 271, in _mission
+    r = sim.executer()
+  File "/mnt/c/Users/tatat/python/moi/Tortue-du-futur/sim/run.py", line 363, in executer
+    sitl_res = self.sitl.pas_macro(self, t, dt, mode, cap_cmd, cible_pos if mode != "degrade" else None,
+                                   p_mot, s, capt, e, cap)
+  File "/mnt/c/Users/tatat/python/moi/Tortue-du-futur/sim/ardupilot_sitl.py", line 482, in pas_macro
+    self.demarrer(sim.lat, sim.lon, cap, premier=self.proc is None and self.b.demarrages == 0, gps=gps)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/c/Users/tatat/python/moi/Tortue-du-futur/sim/ardupilot_sitl.py", line 237, in demarrer
+    self._trames_vides(int(2 * self.rate))
+    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/c/Users/tatat/python/moi/Tortue-du-futur/sim/ardupilot_sitl.py", line 386, in _trames_vides
+    nouv, addr = self._recevoir()
+                 ~~~~~~~~~~~~~~^^
+  File "/mnt/c/Users/tatat/python/moi/Tortue-du-futur/sim/ardupilot_sitl.py", line 346, in _recevoir
+    raise RuntimeError(f"ArduPilot s'est arrêté (code {self.proc.returncode}), voir "
+                       f"{self.dossier / 'ardurover.log'}")
+RuntimeError: ArduPilot s'est arrêté (code 1), voir /home/tatat/sitl_travail/nuit/P_S7-V_0/ardurover.log
+  [10] P_S7=V graine 0 : RuntimeError: ArduPilot s'est arrêté (code 1), voir /home/tatat/sitl_travail/nuit/P_S7-V_0/ardurover.log (5 min ; 2.2 h écoulées)
+Traceback (most recent call last):
+  File "/mnt/c/Users/tatat/python/moi/Tortue-du-futur/sim/ardupilot_sitl.py", line 343, in _recevoir
+    data, addr = self.sock.recvfrom(512)
+                 ~~~~~~~~~~~~~~~~~~^^^^^
+TimeoutError: timed out
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/mnt/c/Users/tatat/python/moi/Tortue-du-futur/etudes/etude_campagne.py", line 271, in _mission
+    r = sim.executer()
+  File "/mnt/c/Users/tatat/python/moi/Tortue-du-futur/sim/run.py", line 363, in executer
+    sitl_res = self.sitl.pas_macro(self, t, dt, mode, cap_cmd, cible_pos if mode != "degrade" else None,
+                                   p_mot, s, capt, e, cap)
+  File "/mnt/c/Users/tatat/python/moi/Tortue-du-futur/sim/ardupilot_sitl.py", line 482, in pas_macro
+    self.demarrer(sim.lat, sim.lon, cap, premier=self.proc is None and self.b.demarrages == 0, gps=gps)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/c/Users/tatat/python/moi/Tortue-du-futur/sim/ardupilot_sitl.py", line 237, in demarrer
+    self._trames_vides(int(2 * self.rate))
+    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/c/Users/tatat/python/moi/Tortue-du-futur/sim/ardupilot_sitl.py", line 386, in _trames_vides
+    nouv, addr = self._recevoir()
+                 ~~~~~~~~~~~~~~^^
+  File "/mnt/c/Users/tatat/python/moi/Tortue-du-futur/sim/ardupilot_sitl.py", line 346, in _recevoir
+    raise RuntimeError(f"ArduPilot s'est arrêté (code {self.proc.returncode}), voir "
+                       f"{self.dossier / 'ardurover.log'}")
+RuntimeError: ArduPilot s'est arrêté (code 1), voir /home/tatat/sitl_travail/nuit/V_P12-P_0/ardurover.log
+  [11] V_P12=P graine 0 : RuntimeError: ArduPilot s'est arrêté (code 1), voir /home/tatat/sitl_travail/nuit/V_P12-P_0/ardurover.log (5 min ; 2.2 h écoulées)
+Traceback (most recent call last):
+  File "/mnt/c/Users/tatat/python/moi/Tortue-du-futur/sim/ardupilot_sitl.py", line 343, in _recevoir
+    data, addr = self.sock.recvfrom(512)
+                 ~~~~~~~~~~~~~~~~~~^^^^^
+TimeoutError: timed out
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/mnt/c/Users/tatat/python/moi/Tortue-du-futur/etudes/etude_campagne.py", line 271, in _mission
+    r = sim.executer()
+  File "/mnt/c/Users/tatat/python/moi/Tortue-du-futur/sim/run.py", line 363, in executer
+    sitl_res = self.sitl.pas_macro(self, t, dt, mode, cap_cmd, cible_pos if mode != "degrade" else None,
+                                   p_mot, s, capt, e, cap)
+  File "/mnt/c/Users/tatat/python/moi/Tortue-du-futur/sim/ardupilot_sitl.py", line 482, in pas_macro
+    self.demarrer(sim.lat, sim.lon, cap, premier=self.proc is None and self.b.demarrages == 0, gps=gps)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/c/Users/tatat/python/moi/Tortue-du-futur/sim/ardupilot_sitl.py", line 237, in demarrer
+    self._trames_vides(int(2 * self.rate))
+    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/c/Users/tatat/python/moi/Tortue-du-futur/sim/ardupilot_sitl.py", line 386, in _trames_vides
+    nouv, addr = self._recevoir()
+                 ~~~~~~~~~~~~~~^^
+  File "/mnt/c/Users/tatat/python/moi/Tortue-du-futur/sim/ardupilot_sitl.py", line 346, in _recevoir
+    raise RuntimeError(f"ArduPilot s'est arrêté (code {self.proc.returncode}), voir "
+                       f"{self.dossier / 'ardurover.log'}")
+RuntimeError: ArduPilot s'est arrêté (code 1), voir /home/tatat/sitl_travail/nuit/V_S19-P_0/ardurover.log
+  [12] V_S19=P graine 0 : RuntimeError: ArduPilot s'est arrêté (code 1), voir /home/tatat/sitl_travail/nuit/V_S19-P_0/ardurover.log (8 min ; 2.2 h écoulées)
+Traceback (most recent call last):
+  File "/mnt/c/Users/tatat/python/moi/Tortue-du-futur/sim/ardupilot_sitl.py", line 343, in _recevoir
+    data, addr = self.sock.recvfrom(512)
+                 ~~~~~~~~~~~~~~~~~~^^^^^
+TimeoutError: timed out
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/mnt/c/Users/tatat/python/moi/Tortue-du-futur/etudes/etude_campagne.py", line 271, in _mission
+    r = sim.executer()
+  File "/mnt/c/Users/tatat/python/moi/Tortue-du-futur/sim/run.py", line 363, in executer
+    sitl_res = self.sitl.pas_macro(self, t, dt, mode, cap_cmd, cible_pos if mode != "degrade" else None,
+                                   p_mot, s, capt, e, cap)
+  File "/mnt/c/Users/tatat/python/moi/Tortue-du-futur/sim/ardupilot_sitl.py", line 482, in pas_macro
+    self.demarrer(sim.lat, sim.lon, cap, premier=self.proc is None and self.b.demarrages == 0, gps=gps)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/c/Users/tatat/python/moi/Tortue-du-futur/sim/ardupilot_sitl.py", line 237, in demarrer
+    self._trames_vides(int(2 * self.rate))
+    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/c/Users/tatat/python/moi/Tortue-du-futur/sim/ardupilot_sitl.py", line 386, in _trames_vides
+    nouv, addr = self._recevoir()
+                 ~~~~~~~~~~~~~~^^
+  File "/mnt/c/Users/tatat/python/moi/Tortue-du-futur/sim/ardupilot_sitl.py", line 346, in _recevoir
+    raise RuntimeError(f"ArduPilot s'est arrêté (code {self.proc.returncode}), voir "
+                       f"{self.dossier / 'ardurover.log'}")
+RuntimeError: ArduPilot s'est arrêté (code 1), voir /home/tatat/sitl_travail/nuit/V_S15-P_0/ardurover.log
+  [13] V_S15=P graine 0 : RuntimeError: ArduPilot s'est arrêté (code 1), voir /home/tatat/sitl_travail/nuit/V_S15-P_0/ardurover.log (7 min ; 2.2 h écoulées)
+Traceback (most recent call last):
+  File "/mnt/c/Users/tatat/python/moi/Tortue-du-futur/sim/ardupilot_sitl.py", line 343, in _recevoir
+    data, addr = self.sock.recvfrom(512)
+                 ~~~~~~~~~~~~~~~~~~^^^^^
+TimeoutError: timed out
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/mnt/c/Users/tatat/python/moi/Tortue-du-futur/etudes/etude_campagne.py", line 271, in _mission
+    r = sim.executer()
+  File "/mnt/c/Users/tatat/python/moi/Tortue-du-futur/sim/run.py", line 363, in executer
+    sitl_res = self.sitl.pas_macro(self, t, dt, mode, cap_cmd, cible_pos if mode != "degrade" else None,
+                                   p_mot, s, capt, e, cap)
+  File "/mnt/c/Users/tatat/python/moi/Tortue-du-futur/sim/ardupilot_sitl.py", line 482, in pas_macro
+    self.demarrer(sim.lat, sim.lon, cap, premier=self.proc is None and self.b.demarrages == 0, gps=gps)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/c/Users/tatat/python/moi/Tortue-du-futur/sim/ardupilot_sitl.py", line 237, in demarrer
+    self._trames_vides(int(2 * self.rate))
+    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/c/Users/tatat/python/moi/Tortue-du-futur/sim/ardupilot_sitl.py", line 386, in _trames_vides
+    nouv, addr = self._recevoir()
+                 ~~~~~~~~~~~~~~^^
+  File "/mnt/c/Users/tatat/python/moi/Tortue-du-futur/sim/ardupilot_sitl.py", line 346, in _recevoir
+    raise RuntimeError(f"ArduPilot s'est arrêté (code {self.proc.returncode}), voir "
+                       f"{self.dossier / 'ardurover.log'}")
+RuntimeError: ArduPilot s'est arrêté (code 1), voir /home/tatat/sitl_travail/nuit/V_P12-A_0/ardurover.log
+  [14] V_P12=A graine 0 : RuntimeError: ArduPilot s'est arrêté (code 1), voir /home/tatat/sitl_travail/nuit/V_P12-A_0/ardurover.log (5 min ; 2.2 h écoulées)
+Traceback (most recent call last):
+  File "/mnt/c/Users/tatat/python/moi/Tortue-du-futur/sim/ardupilot_sitl.py", line 343, in _recevoir
+    data, addr = self.sock.recvfrom(512)
+                 ~~~~~~~~~~~~~~~~~~^^^^^
+TimeoutError: timed out
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/mnt/c/Users/tatat/python/moi/Tortue-du-futur/etudes/etude_campagne.py", line 271, in _mission
+    r = sim.executer()
+  File "/mnt/c/Users/tatat/python/moi/Tortue-du-futur/sim/run.py", line 363, in executer
+    sitl_res = self.sitl.pas_macro(self, t, dt, mode, cap_cmd, cible_pos if mode != "degrade" else None,
+                                   p_mot, s, capt, e, cap)
+  File "/mnt/c/Users/tatat/python/moi/Tortue-du-futur/sim/ardupilot_sitl.py", line 482, in pas_macro
+    self.demarrer(sim.lat, sim.lon, cap, premier=self.proc is None and self.b.demarrages == 0, gps=gps)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/c/Users/tatat/python/moi/Tortue-du-futur/sim/ardupilot_sitl.py", line 237, in demarrer
+    self._trames_vides(int(2 * self.rate))
+    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/c/Users/tatat/python/moi/Tortue-du-futur/sim/ardupilot_sitl.py", line 386, in _trames_vides
+    nouv, addr = self._recevoir()
+                 ~~~~~~~~~~~~~~^^
+  File "/mnt/c/Users/tatat/python/moi/Tortue-du-futur/sim/ardupilot_sitl.py", line 346, in _recevoir
+    raise RuntimeError(f"ArduPilot s'est arrêté (code {self.proc.returncode}), voir "
+                       f"{self.dossier / 'ardurover.log'}")
+RuntimeError: ArduPilot s'est arrêté (code 1), voir /home/tatat/sitl_travail/nuit/V_S8-A_0/ardurover.log
+  [15] V_S8=A graine 0 : RuntimeError: ArduPilot s'est arrêté (code 1), voir /home/tatat/sitl_travail/nuit/V_S8-A_0/ardurover.log (6 min ; 2.2 h écoulées)
+Traceback (most recent call last):
+  File "/mnt/c/Users/tatat/python/moi/Tortue-du-futur/sim/ardupilot_sitl.py", line 343, in _recevoir
+    data, addr = self.sock.recvfrom(512)
+                 ~~~~~~~~~~~~~~~~~~^^^^^
+TimeoutError: timed out
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/mnt/c/Users/tatat/python/moi/Tortue-du-futur/etudes/etude_campagne.py", line 271, in _mission
+    r = sim.executer()
+  File "/mnt/c/Users/tatat/python/moi/Tortue-du-futur/sim/run.py", line 363, in executer
+    sitl_res = self.sitl.pas_macro(self, t, dt, mode, cap_cmd, cible_pos if mode != "degrade" else None,
+                                   p_mot, s, capt, e, cap)
+  File "/mnt/c/Users/tatat/python/moi/Tortue-du-futur/sim/ardupilot_sitl.py", line 482, in pas_macro
+    self.demarrer(sim.lat, sim.lon, cap, premier=self.proc is None and self.b.demarrages == 0, gps=gps)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/c/Users/tatat/python/moi/Tortue-du-futur/sim/ardupilot_sitl.py", line 237, in demarrer
+    self._trames_vides(int(2 * self.rate))
+    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/c/Users/tatat/python/moi/Tortue-du-futur/sim/ardupilot_sitl.py", line 386, in _trames_vides
+    nouv, addr = self._recevoir()
+                 ~~~~~~~~~~~~~~^^
+  File "/mnt/c/Users/tatat/python/moi/Tortue-du-futur/sim/ardupilot_sitl.py", line 346, in _recevoir
+    raise RuntimeError(f"ArduPilot s'est arrêté (code {self.proc.returncode}), voir "
+                       f"{self.dossier / 'ardurover.log'}")
+RuntimeError: ArduPilot s'est arrêté (code 1), voir /home/tatat/sitl_travail/nuit/P_S8-V_0/ardurover.log
+  [16] P_S8=V graine 0 : RuntimeError: ArduPilot s'est arrêté (code 1), voir /home/tatat/sitl_travail/nuit/P_S8-V_0/ardurover.log (7 min ; 2.2 h écoulées)
+Traceback (most recent call last):
+  File "/mnt/c/Users/tatat/python/moi/Tortue-du-futur/sim/ardupilot_sitl.py", line 343, in _recevoir
+    data, addr = self.sock.recvfrom(512)
+                 ~~~~~~~~~~~~~~~~~~^^^^^
+TimeoutError: timed out
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/mnt/c/Users/tatat/python/moi/Tortue-du-futur/etudes/etude_campagne.py", line 271, in _mission
+    r = sim.executer()
+  File "/mnt/c/Users/tatat/python/moi/Tortue-du-futur/sim/run.py", line 363, in executer
+    sitl_res = self.sitl.pas_macro(self, t, dt, mode, cap_cmd, cible_pos if mode != "degrade" else None,
+                                   p_mot, s, capt, e, cap)
+  File "/mnt/c/Users/tatat/python/moi/Tortue-du-futur/sim/ardupilot_sitl.py", line 482, in pas_macro
+    self.demarrer(sim.lat, sim.lon, cap, premier=self.proc is None and self.b.demarrages == 0, gps=gps)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/c/Users/tatat/python/moi/Tortue-du-futur/sim/ardupilot_sitl.py", line 237, in demarrer
+    self._trames_vides(int(2 * self.rate))
+    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/c/Users/tatat/python/moi/Tortue-du-futur/sim/ardupilot_sitl.py", line 386, in _trames_vides
+    nouv, addr = self._recevoir()
+                 ~~~~~~~~~~~~~~^^
+  File "/mnt/c/Users/tatat/python/moi/Tortue-du-futur/sim/ardupilot_sitl.py", line 346, in _recevoir
+    raise RuntimeError(f"ArduPilot s'est arrêté (code {self.proc.returncode}), voir "
+                       f"{self.dossier / 'ardurover.log'}")
+RuntimeError: ArduPilot s'est arrêté (code 1), voir /home/tatat/sitl_travail/nuit/V_S8-P_S15-P_S19-P_0/ardurover.log
+  [17] V_S8=P_S15=P_S19=P graine 0 : RuntimeError: ArduPilot s'est arrêté (code 1), voir /home/tatat/sitl_travail/nuit/V_S8-P_S15-P_S19-P_0/ardurover.log (5 min ; 2.2 h écoulées)
+Traceback (most recent call last):
+  File "/mnt/c/Users/tatat/python/moi/Tortue-du-futur/sim/ardupilot_sitl.py", line 343, in _recevoir
+    data, addr = self.sock.recvfrom(512)
+                 ~~~~~~~~~~~~~~~~~~^^^^^
+TimeoutError: timed out
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/mnt/c/Users/tatat/python/moi/Tortue-du-futur/etudes/etude_campagne.py", line 271, in _mission
+    r = sim.executer()
+  File "/mnt/c/Users/tatat/python/moi/Tortue-du-futur/sim/run.py", line 363, in executer
+    sitl_res = self.sitl.pas_macro(self, t, dt, mode, cap_cmd, cible_pos if mode != "degrade" else None,
+                                   p_mot, s, capt, e, cap)
+  File "/mnt/c/Users/tatat/python/moi/Tortue-du-futur/sim/ardupilot_sitl.py", line 482, in pas_macro
+    self.demarrer(sim.lat, sim.lon, cap, premier=self.proc is None and self.b.demarrages == 0, gps=gps)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/c/Users/tatat/python/moi/Tortue-du-futur/sim/ardupilot_sitl.py", line 237, in demarrer
+    self._trames_vides(int(2 * self.rate))
+    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/c/Users/tatat/python/moi/Tortue-du-futur/sim/ardupilot_sitl.py", line 386, in _trames_vides
+    nouv, addr = self._recevoir()
+                 ~~~~~~~~~~~~~~^^
+  File "/mnt/c/Users/tatat/python/moi/Tortue-du-futur/sim/ardupilot_sitl.py", line 346, in _recevoir
+    raise RuntimeError(f"ArduPilot s'est arrêté (code {self.proc.returncode}), voir "
+                       f"{self.dossier / 'ardurover.log'}")
+RuntimeError: ArduPilot s'est arrêté (code 1), voir /home/tatat/sitl_travail/nuit/P_P12-V_0/ardurover.log
+  [18] P_P12=V graine 0 : RuntimeError: ArduPilot s'est arrêté (code 1), voir /home/tatat/sitl_travail/nuit/P_P12-V_0/ardurover.log (7 min ; 2.2 h écoulées)
+Traceback (most recent call last):
+  File "/mnt/c/Users/tatat/python/moi/Tortue-du-futur/sim/ardupilot_sitl.py", line 343, in _recevoir
+    data, addr = self.sock.recvfrom(512)
+                 ~~~~~~~~~~~~~~~~~~^^^^^
+TimeoutError: timed out
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/mnt/c/Users/tatat/python/moi/Tortue-du-futur/etudes/etude_campagne.py", line 271, in _mission
+    r = sim.executer()
+  File "/mnt/c/Users/tatat/python/moi/Tortue-du-futur/sim/run.py", line 363, in executer
+    sitl_res = self.sitl.pas_macro(self, t, dt, mode, cap_cmd, cible_pos if mode != "degrade" else None,
+                                   p_mot, s, capt, e, cap)
+  File "/mnt/c/Users/tatat/python/moi/Tortue-du-futur/sim/ardupilot_sitl.py", line 482, in pas_macro
+    self.demarrer(sim.lat, sim.lon, cap, premier=self.proc is None and self.b.demarrages == 0, gps=gps)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/c/Users/tatat/python/moi/Tortue-du-futur/sim/ardupilot_sitl.py", line 237, in demarrer
+    self._trames_vides(int(2 * self.rate))
+    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/c/Users/tatat/python/moi/Tortue-du-futur/sim/ardupilot_sitl.py", line 386, in _trames_vides
+    nouv, addr = self._recevoir()
+                 ~~~~~~~~~~~~~~^^
+  File "/mnt/c/Users/tatat/python/moi/Tortue-du-futur/sim/ardupilot_sitl.py", line 346, in _recevoir
+    raise RuntimeError(f"ArduPilot s'est arrêté (code {self.proc.returncode}), voir "
+                       f"{self.dossier / 'ardurover.log'}")
+RuntimeError: ArduPilot s'est arrêté (code 1), voir /home/tatat/sitl_travail/nuit/P_1/ardurover.log
+  [19] P graine 1 : RuntimeError: ArduPilot s'est arrêté (code 1), voir /home/tatat/sitl_travail/nuit/P_1/ardurover.log (5 min ; 2.2 h écoulées)
+Traceback (most recent call last):
+  File "/mnt/c/Users/tatat/python/moi/Tortue-du-futur/sim/ardupilot_sitl.py", line 343, in _recevoir
+    data, addr = self.sock.recvfrom(512)
+                 ~~~~~~~~~~~~~~~~~~^^^^^
+TimeoutError: timed out
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/mnt/c/Users/tatat/python/moi/Tortue-du-futur/etudes/etude_campagne.py", line 271, in _mission
+    r = sim.executer()
+  File "/mnt/c/Users/tatat/python/moi/Tortue-du-futur/sim/run.py", line 363, in executer
+    sitl_res = self.sitl.pas_macro(self, t, dt, mode, cap_cmd, cible_pos if mode != "degrade" else None,
+                                   p_mot, s, capt, e, cap)
+  File "/mnt/c/Users/tatat/python/moi/Tortue-du-futur/sim/ardupilot_sitl.py", line 482, in pas_macro
+    self.demarrer(sim.lat, sim.lon, cap, premier=self.proc is None and self.b.demarrages == 0, gps=gps)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/c/Users/tatat/python/moi/Tortue-du-futur/sim/ardupilot_sitl.py", line 237, in demarrer
+    self._trames_vides(int(2 * self.rate))
+    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/c/Users/tatat/python/moi/Tortue-du-futur/sim/ardupilot_sitl.py", line 386, in _trames_vides
+    nouv, addr = self._recevoir()
+                 ~~~~~~~~~~~~~~^^
+  File "/mnt/c/Users/tatat/python/moi/Tortue-du-futur/sim/ardupilot_sitl.py", line 346, in _recevoir
+    raise RuntimeError(f"ArduPilot s'est arrêté (code {self.proc.returncode}), voir "
+                       f"{self.dossier / 'ardurover.log'}")
+RuntimeError: ArduPilot s'est arrêté (code 1), voir /home/tatat/sitl_travail/nuit/V_S8-A_S15-A_S19-A_0/ardurover.log
+  [20] V_S8=A_S15=A_S19=A graine 0 : RuntimeError: ArduPilot s'est arrêté (code 1), voir /home/tatat/sitl_travail/nuit/V_S8-A_S15-A_S19-A_0/ardurover.log (5 min ; 2.3 h écoulées)
+Traceback (most recent call last):
+  File "/mnt/c/Users/tatat/python/moi/Tortue-du-futur/sim/ardupilot_sitl.py", line 343, in _recevoir
+    data, addr = self.sock.recvfrom(512)
+                 ~~~~~~~~~~~~~~~~~~^^^^^
+TimeoutError: timed out
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/mnt/c/Users/tatat/python/moi/Tortue-du-futur/etudes/etude_campagne.py", line 271, in _mission
+    r = sim.executer()
+  File "/mnt/c/Users/tatat/python/moi/Tortue-du-futur/sim/run.py", line 363, in executer
+    sitl_res = self.sitl.pas_macro(self, t, dt, mode, cap_cmd, cible_pos if mode != "degrade" else None,
+                                   p_mot, s, capt, e, cap)
+  File "/mnt/c/Users/tatat/python/moi/Tortue-du-futur/sim/ardupilot_sitl.py", line 482, in pas_macro
+    self.demarrer(sim.lat, sim.lon, cap, premier=self.proc is None and self.b.demarrages == 0, gps=gps)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/c/Users/tatat/python/moi/Tortue-du-futur/sim/ardupilot_sitl.py", line 237, in demarrer
+    self._trames_vides(int(2 * self.rate))
+    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/c/Users/tatat/python/moi/Tortue-du-futur/sim/ardupilot_sitl.py", line 386, in _trames_vides
+    nouv, addr = self._recevoir()
+                 ~~~~~~~~~~~~~~^^
+  File "/mnt/c/Users/tatat/python/moi/Tortue-du-futur/sim/ardupilot_sitl.py", line 346, in _recevoir
+    raise RuntimeError(f"ArduPilot s'est arrêté (code {self.proc.returncode}), voir "
+                       f"{self.dossier / 'ardurover.log'}")
+RuntimeError: ArduPilot s'est arrêté (code 1), voir /home/tatat/sitl_travail/nuit/C_1/ardurover.log
+  [21] C graine 1 : RuntimeError: ArduPilot s'est arrêté (code 1), voir /home/tatat/sitl_travail/nuit/C_1/ardurover.log (5 min ; 2.3 h écoulées)
+Traceback (most recent call last):
+  File "/mnt/c/Users/tatat/python/moi/Tortue-du-futur/sim/ardupilot_sitl.py", line 343, in _recevoir
+    data, addr = self.sock.recvfrom(512)
+                 ~~~~~~~~~~~~~~~~~~^^^^^
+TimeoutError: timed out
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/mnt/c/Users/tatat/python/moi/Tortue-du-futur/etudes/etude_campagne.py", line 271, in _mission
+    r = sim.executer()
+  File "/mnt/c/Users/tatat/python/moi/Tortue-du-futur/sim/run.py", line 363, in executer
+    sitl_res = self.sitl.pas_macro(self, t, dt, mode, cap_cmd, cible_pos if mode != "degrade" else None,
+                                   p_mot, s, capt, e, cap)
+  File "/mnt/c/Users/tatat/python/moi/Tortue-du-futur/sim/ardupilot_sitl.py", line 482, in pas_macro
+    self.demarrer(sim.lat, sim.lon, cap, premier=self.proc is None and self.b.demarrages == 0, gps=gps)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/c/Users/tatat/python/moi/Tortue-du-futur/sim/ardupilot_sitl.py", line 237, in demarrer
+    self._trames_vides(int(2 * self.rate))
+    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/c/Users/tatat/python/moi/Tortue-du-futur/sim/ardupilot_sitl.py", line 386, in _trames_vides
+    nouv, addr = self._recevoir()
+                 ~~~~~~~~~~~~~~^^
+  File "/mnt/c/Users/tatat/python/moi/Tortue-du-futur/sim/ardupilot_sitl.py", line 346, in _recevoir
+    raise RuntimeError(f"ArduPilot s'est arrêté (code {self.proc.returncode}), voir "
+                       f"{self.dossier / 'ardurover.log'}")
+RuntimeError: ArduPilot s'est arrêté (code 1), voir /home/tatat/sitl_travail/nuit/P_P9-V_P10-V_P12-V_0/ardurover.log
+  [22] P_P9=V_P10=V_P12=V graine 0 : RuntimeError: ArduPilot s'est arrêté (code 1), voir /home/tatat/sitl_travail/nuit/P_P9-V_P10-V_P12-V_0/ardurover.log (7 min ; 2.3 h écoulées)
+Traceback (most recent call last):
+  File "/mnt/c/Users/tatat/python/moi/Tortue-du-futur/sim/ardupilot_sitl.py", line 343, in _recevoir
+    data, addr = self.sock.recvfrom(512)
+                 ~~~~~~~~~~~~~~~~~~^^^^^
+TimeoutError: timed out
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/mnt/c/Users/tatat/python/moi/Tortue-du-futur/etudes/etude_campagne.py", line 271, in _mission
+    r = sim.executer()
+  File "/mnt/c/Users/tatat/python/moi/Tortue-du-futur/sim/run.py", line 363, in executer
+    sitl_res = self.sitl.pas_macro(self, t, dt, mode, cap_cmd, cible_pos if mode != "degrade" else None,
+                                   p_mot, s, capt, e, cap)
+  File "/mnt/c/Users/tatat/python/moi/Tortue-du-futur/sim/ardupilot_sitl.py", line 482, in pas_macro
+    self.demarrer(sim.lat, sim.lon, cap, premier=self.proc is None and self.b.demarrages == 0, gps=gps)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/c/Users/tatat/python/moi/Tortue-du-futur/sim/ardupilot_sitl.py", line 237, in demarrer
+    self._trames_vides(int(2 * self.rate))
+    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/c/Users/tatat/python/moi/Tortue-du-futur/sim/ardupilot_sitl.py", line 386, in _trames_vides
+    nouv, addr = self._recevoir()
+                 ~~~~~~~~~~~~~~^^
+  File "/mnt/c/Users/tatat/python/moi/Tortue-du-futur/sim/ardupilot_sitl.py", line 346, in _recevoir
+    raise RuntimeError(f"ArduPilot s'est arrêté (code {self.proc.returncode}), voir "
+                       f"{self.dossier / 'ardurover.log'}")
+RuntimeError: ArduPilot s'est arrêté (code 1), voir /home/tatat/sitl_travail/nuit/V_1/ardurover.log
+  [23] V graine 1 : RuntimeError: ArduPilot s'est arrêté (code 1), voir /home/tatat/sitl_travail/nuit/V_1/ardurover.log (7 min ; 2.3 h écoulées)
+Traceback (most recent call last):
+  File "/mnt/c/Users/tatat/python/moi/Tortue-du-futur/sim/ardupilot_sitl.py", line 343, in _recevoir
+    data, addr = self.sock.recvfrom(512)
+                 ~~~~~~~~~~~~~~~~~~^^^^^
+TimeoutError: timed out
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/mnt/c/Users/tatat/python/moi/Tortue-du-futur/etudes/etude_campagne.py", line 271, in _mission
+    r = sim.executer()
+  File "/mnt/c/Users/tatat/python/moi/Tortue-du-futur/sim/run.py", line 363, in executer
+    sitl_res = self.sitl.pas_macro(self, t, dt, mode, cap_cmd, cible_pos if mode != "degrade" else None,
+                                   p_mot, s, capt, e, cap)
+  File "/mnt/c/Users/tatat/python/moi/Tortue-du-futur/sim/ardupilot_sitl.py", line 482, in pas_macro
+    self.demarrer(sim.lat, sim.lon, cap, premier=self.proc is None and self.b.demarrages == 0, gps=gps)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/c/Users/tatat/python/moi/Tortue-du-futur/sim/ardupilot_sitl.py", line 237, in demarrer
+    self._trames_vides(int(2 * self.rate))
+    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/c/Users/tatat/python/moi/Tortue-du-futur/sim/ardupilot_sitl.py", line 386, in _trames_vides
+    nouv, addr = self._recevoir()
+                 ~~~~~~~~~~~~~~^^
+  File "/mnt/c/Users/tatat/python/moi/Tortue-du-futur/sim/ardupilot_sitl.py", line 346, in _recevoir
+    raise RuntimeError(f"ArduPilot s'est arrêté (code {self.proc.returncode}), voir "
+                       f"{self.dossier / 'ardurover.log'}")
+RuntimeError: ArduPilot s'est arrêté (code 1), voir /home/tatat/sitl_travail/nuit/A_1/ardurover.log
+  [24] A graine 1 : RuntimeError: ArduPilot s'est arrêté (code 1), voir /home/tatat/sitl_travail/nuit/A_1/ardurover.log (5 min ; 2.3 h écoulées)
+Traceback (most recent call last):
+  File "/mnt/c/Users/tatat/python/moi/Tortue-du-futur/sim/ardupilot_sitl.py", line 343, in _recevoir
+    data, addr = self.sock.recvfrom(512)
+                 ~~~~~~~~~~~~~~~~~~^^^^^
+TimeoutError: timed out
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/mnt/c/Users/tatat/python/moi/Tortue-du-futur/etudes/etude_campagne.py", line 271, in _mission
+    r = sim.executer()
+  File "/mnt/c/Users/tatat/python/moi/Tortue-du-futur/sim/run.py", line 363, in executer
+    sitl_res = self.sitl.pas_macro(self, t, dt, mode, cap_cmd, cible_pos if mode != "degrade" else None,
+                                   p_mot, s, capt, e, cap)
+  File "/mnt/c/Users/tatat/python/moi/Tortue-du-futur/sim/ardupilot_sitl.py", line 482, in pas_macro
+    self.demarrer(sim.lat, sim.lon, cap, premier=self.proc is None and self.b.demarrages == 0, gps=gps)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/c/Users/tatat/python/moi/Tortue-du-futur/sim/ardupilot_sitl.py", line 237, in demarrer
+    self._trames_vides(int(2 * self.rate))
+    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/c/Users/tatat/python/moi/Tortue-du-futur/sim/ardupilot_sitl.py", line 386, in _trames_vides
+    nouv, addr = self._recevoir()
+                 ~~~~~~~~~~~~~~^^
+  File "/mnt/c/Users/tatat/python/moi/Tortue-du-futur/sim/ardupilot_sitl.py", line 346, in _recevoir
+    raise RuntimeError(f"ArduPilot s'est arrêté (code {self.proc.returncode}), voir "
+                       f"{self.dossier / 'ardurover.log'}")
+RuntimeError: ArduPilot s'est arrêté (code 1), voir /home/tatat/sitl_travail/nuit/V_P2-P_1/ardurover.log
+  [25] V_P2=P graine 1 : RuntimeError: ArduPilot s'est arrêté (code 1), voir /home/tatat/sitl_travail/nuit/V_P2-P_1/ardurover.log (7 min ; 2.3 h écoulées)
+Traceback (most recent call last):
+  File "/mnt/c/Users/tatat/python/moi/Tortue-du-futur/sim/ardupilot_sitl.py", line 343, in _recevoir
+    data, addr = self.sock.recvfrom(512)
+                 ~~~~~~~~~~~~~~~~~~^^^^^
+TimeoutError: timed out
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/mnt/c/Users/tatat/python/moi/Tortue-du-futur/etudes/etude_campagne.py", line 271, in _mission
+    r = sim.executer()
+  File "/mnt/c/Users/tatat/python/moi/Tortue-du-futur/sim/run.py", line 363, in executer
+    sitl_res = self.sitl.pas_macro(self, t, dt, mode, cap_cmd, cible_pos if mode != "degrade" else None,
+                                   p_mot, s, capt, e, cap)
+  File "/mnt/c/Users/tatat/python/moi/Tortue-du-futur/sim/ardupilot_sitl.py", line 482, in pas_macro
+    self.demarrer(sim.lat, sim.lon, cap, premier=self.proc is None and self.b.demarrages == 0, gps=gps)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/c/Users/tatat/python/moi/Tortue-du-futur/sim/ardupilot_sitl.py", line 237, in demarrer
+    self._trames_vides(int(2 * self.rate))
+    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/c/Users/tatat/python/moi/Tortue-du-futur/sim/ardupilot_sitl.py", line 386, in _trames_vides
+    nouv, addr = self._recevoir()
+                 ~~~~~~~~~~~~~~^^
+  File "/mnt/c/Users/tatat/python/moi/Tortue-du-futur/sim/ardupilot_sitl.py", line 346, in _recevoir
+    raise RuntimeError(f"ArduPilot s'est arrêté (code {self.proc.returncode}), voir "
+                       f"{self.dossier / 'ardurover.log'}")
+RuntimeError: ArduPilot s'est arrêté (code 1), voir /home/tatat/sitl_travail/nuit/V_P1-P_1/ardurover.log
+  [26] V_P1=P graine 1 : RuntimeError: ArduPilot s'est arrêté (code 1), voir /home/tatat/sitl_travail/nuit/V_P1-P_1/ardurover.log (7 min ; 2.4 h écoulées)
+Traceback (most recent call last):
+  File "/mnt/c/Users/tatat/python/moi/Tortue-du-futur/sim/ardupilot_sitl.py", line 343, in _recevoir
+    data, addr = self.sock.recvfrom(512)
+                 ~~~~~~~~~~~~~~~~~~^^^^^
+TimeoutError: timed out
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/mnt/c/Users/tatat/python/moi/Tortue-du-futur/etudes/etude_campagne.py", line 271, in _mission
+    r = sim.executer()
+  File "/mnt/c/Users/tatat/python/moi/Tortue-du-futur/sim/run.py", line 363, in executer
+    sitl_res = self.sitl.pas_macro(self, t, dt, mode, cap_cmd, cible_pos if mode != "degrade" else None,
+                                   p_mot, s, capt, e, cap)
+  File "/mnt/c/Users/tatat/python/moi/Tortue-du-futur/sim/ardupilot_sitl.py", line 482, in pas_macro
+    self.demarrer(sim.lat, sim.lon, cap, premier=self.proc is None and self.b.demarrages == 0, gps=gps)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/c/Users/tatat/python/moi/Tortue-du-futur/sim/ardupilot_sitl.py", line 237, in demarrer
+    self._trames_vides(int(2 * self.rate))
+    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/c/Users/tatat/python/moi/Tortue-du-futur/sim/ardupilot_sitl.py", line 386, in _trames_vides
+    nouv, addr = self._recevoir()
+                 ~~~~~~~~~~~~~~^^
+  File "/mnt/c/Users/tatat/python/moi/Tortue-du-futur/sim/ardupilot_sitl.py", line 346, in _recevoir
+    raise RuntimeError(f"ArduPilot s'est arrêté (code {self.proc.returncode}), voir "
+                       f"{self.dossier / 'ardurover.log'}")
+RuntimeError: ArduPilot s'est arrêté (code 1), voir /home/tatat/sitl_travail/nuit/V_S8-P_1/ardurover.log
+  [27] V_S8=P graine 1 : RuntimeError: ArduPilot s'est arrêté (code 1), voir /home/tatat/sitl_travail/nuit/V_S8-P_1/ardurover.log (6 min ; 2.4 h écoulées)
+Traceback (most recent call last):
+  File "/mnt/c/Users/tatat/python/moi/Tortue-du-futur/sim/ardupilot_sitl.py", line 343, in _recevoir
+    data, addr = self.sock.recvfrom(512)
+                 ~~~~~~~~~~~~~~~~~~^^^^^
+TimeoutError: timed out
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/mnt/c/Users/tatat/python/moi/Tortue-du-futur/etudes/etude_campagne.py", line 271, in _mission
+    r = sim.executer()
+  File "/mnt/c/Users/tatat/python/moi/Tortue-du-futur/sim/run.py", line 363, in executer
+    sitl_res = self.sitl.pas_macro(self, t, dt, mode, cap_cmd, cible_pos if mode != "degrade" else None,
+                                   p_mot, s, capt, e, cap)
+  File "/mnt/c/Users/tatat/python/moi/Tortue-du-futur/sim/ardupilot_sitl.py", line 482, in pas_macro
+    self.demarrer(sim.lat, sim.lon, cap, premier=self.proc is None and self.b.demarrages == 0, gps=gps)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/c/Users/tatat/python/moi/Tortue-du-futur/sim/ardupilot_sitl.py", line 237, in demarrer
+    self._trames_vides(int(2 * self.rate))
+    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/c/Users/tatat/python/moi/Tortue-du-futur/sim/ardupilot_sitl.py", line 386, in _trames_vides
+    nouv, addr = self._recevoir()
+                 ~~~~~~~~~~~~~~^^
+  File "/mnt/c/Users/tatat/python/moi/Tortue-du-futur/sim/ardupilot_sitl.py", line 346, in _recevoir
+    raise RuntimeError(f"ArduPilot s'est arrêté (code {self.proc.returncode}), voir "
+                       f"{self.dossier / 'ardurover.log'}")
+RuntimeError: ArduPilot s'est arrêté (code 1), voir /home/tatat/sitl_travail/nuit/P_S3-V_S6-V_S7-V_S8-V_S14-V_S17-V_1/ardurover.log
+  [28] P_S3=V_S6=V_S7=V_S8=V_S14=V_S17=V graine 1 : RuntimeError: ArduPilot s'est arrêté (code 1), voir /home/tatat/sitl_travail/nuit/P_S3-V_S6-V_S7-V_S8-V_S14-V_S17-V_1/ardurover.log (7 min ; 2.4 h écoulées)
+Traceback (most recent call last):
+  File "/mnt/c/Users/tatat/python/moi/Tortue-du-futur/sim/ardupilot_sitl.py", line 343, in _recevoir
+    data, addr = self.sock.recvfrom(512)
+                 ~~~~~~~~~~~~~~~~~~^^^^^
+TimeoutError: timed out
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/mnt/c/Users/tatat/python/moi/Tortue-du-futur/etudes/etude_campagne.py", line 271, in _mission
+    r = sim.executer()
+  File "/mnt/c/Users/tatat/python/moi/Tortue-du-futur/sim/run.py", line 363, in executer
+    sitl_res = self.sitl.pas_macro(self, t, dt, mode, cap_cmd, cible_pos if mode != "degrade" else None,
+                                   p_mot, s, capt, e, cap)
+  File "/mnt/c/Users/tatat/python/moi/Tortue-du-futur/sim/ardupilot_sitl.py", line 482, in pas_macro
+    self.demarrer(sim.lat, sim.lon, cap, premier=self.proc is None and self.b.demarrages == 0, gps=gps)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/c/Users/tatat/python/moi/Tortue-du-futur/sim/ardupilot_sitl.py", line 237, in demarrer
+    self._trames_vides(int(2 * self.rate))
+    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/c/Users/tatat/python/moi/Tortue-du-futur/sim/ardupilot_sitl.py", line 386, in _trames_vides
+    nouv, addr = self._recevoir()
+                 ~~~~~~~~~~~~~~^^
+  File "/mnt/c/Users/tatat/python/moi/Tortue-du-futur/sim/ardupilot_sitl.py", line 346, in _recevoir
+    raise RuntimeError(f"ArduPilot s'est arrêté (code {self.proc.returncode}), voir "
+                       f"{self.dossier / 'ardurover.log'}")
+RuntimeError: ArduPilot s'est arrêté (code 1), voir /home/tatat/sitl_travail/nuit/P_S7-V_S8-V_S17-V_1/ardurover.log
+  [29] P_S7=V_S8=V_S17=V graine 1 : RuntimeError: ArduPilot s'est arrêté (code 1), voir /home/tatat/sitl_travail/nuit/P_S7-V_S8-V_S17-V_1/ardurover.log (7 min ; 2.4 h écoulées)
+Traceback (most recent call last):
+  File "/mnt/c/Users/tatat/python/moi/Tortue-du-futur/sim/ardupilot_sitl.py", line 343, in _recevoir
+    data, addr = self.sock.recvfrom(512)
+                 ~~~~~~~~~~~~~~~~~~^^^^^
+TimeoutError: timed out
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/mnt/c/Users/tatat/python/moi/Tortue-du-futur/etudes/etude_campagne.py", line 271, in _mission
+    r = sim.executer()
+  File "/mnt/c/Users/tatat/python/moi/Tortue-du-futur/sim/run.py", line 363, in executer
+    sitl_res = self.sitl.pas_macro(self, t, dt, mode, cap_cmd, cible_pos if mode != "degrade" else None,
+                                   p_mot, s, capt, e, cap)
+  File "/mnt/c/Users/tatat/python/moi/Tortue-du-futur/sim/ardupilot_sitl.py", line 482, in pas_macro
+    self.demarrer(sim.lat, sim.lon, cap, premier=self.proc is None and self.b.demarrages == 0, gps=gps)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/c/Users/tatat/python/moi/Tortue-du-futur/sim/ardupilot_sitl.py", line 237, in demarrer
+    self._trames_vides(int(2 * self.rate))
+    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/c/Users/tatat/python/moi/Tortue-du-futur/sim/ardupilot_sitl.py", line 386, in _trames_vides
+    nouv, addr = self._recevoir()
+                 ~~~~~~~~~~~~~~^^
+  File "/mnt/c/Users/tatat/python/moi/Tortue-du-futur/sim/ardupilot_sitl.py", line 346, in _recevoir
+    raise RuntimeError(f"ArduPilot s'est arrêté (code {self.proc.returncode}), voir "
+                       f"{self.dossier / 'ardurover.log'}")
+RuntimeError: ArduPilot s'est arrêté (code 1), voir /home/tatat/sitl_travail/nuit/V_S8-A_1/ardurover.log
+  [30] V_S8=A graine 1 : RuntimeError: ArduPilot s'est arrêté (code 1), voir /home/tatat/sitl_travail/nuit/V_S8-A_1/ardurover.log (5 min ; 2.4 h écoulées)
+Traceback (most recent call last):
+  File "/mnt/c/Users/tatat/python/moi/Tortue-du-futur/sim/ardupilot_sitl.py", line 343, in _recevoir
+    data, addr = self.sock.recvfrom(512)
+                 ~~~~~~~~~~~~~~~~~~^^^^^
+TimeoutError: timed out
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/mnt/c/Users/tatat/python/moi/Tortue-du-futur/etudes/etude_campagne.py", line 271, in _mission
+    r = sim.executer()
+  File "/mnt/c/Users/tatat/python/moi/Tortue-du-futur/sim/run.py", line 363, in executer
+    sitl_res = self.sitl.pas_macro(self, t, dt, mode, cap_cmd, cible_pos if mode != "degrade" else None,
+                                   p_mot, s, capt, e, cap)
+  File "/mnt/c/Users/tatat/python/moi/Tortue-du-futur/sim/ardupilot_sitl.py", line 482, in pas_macro
+    self.demarrer(sim.lat, sim.lon, cap, premier=self.proc is None and self.b.demarrages == 0, gps=gps)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/c/Users/tatat/python/moi/Tortue-du-futur/sim/ardupilot_sitl.py", line 237, in demarrer
+    self._trames_vides(int(2 * self.rate))
+    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/c/Users/tatat/python/moi/Tortue-du-futur/sim/ardupilot_sitl.py", line 386, in _trames_vides
+    nouv, addr = self._recevoir()
+                 ~~~~~~~~~~~~~~^^
+  File "/mnt/c/Users/tatat/python/moi/Tortue-du-futur/sim/ardupilot_sitl.py", line 346, in _recevoir
+    raise RuntimeError(f"ArduPilot s'est arrêté (code {self.proc.returncode}), voir "
+                       f"{self.dossier / 'ardurover.log'}")
+RuntimeError: ArduPilot s'est arrêté (code 1), voir /home/tatat/sitl_travail/nuit/V_S19-P_1/ardurover.log
+  [31] V_S19=P graine 1 : RuntimeError: ArduPilot s'est arrêté (code 1), voir /home/tatat/sitl_travail/nuit/V_S19-P_1/ardurover.log (7 min ; 2.4 h écoulées)
+Traceback (most recent call last):
+  File "/mnt/c/Users/tatat/python/moi/Tortue-du-futur/sim/ardupilot_sitl.py", line 343, in _recevoir
+    data, addr = self.sock.recvfrom(512)
+                 ~~~~~~~~~~~~~~~~~~^^^^^
+TimeoutError: timed out
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/mnt/c/Users/tatat/python/moi/Tortue-du-futur/etudes/etude_campagne.py", line 271, in _mission
+    r = sim.executer()
+  File "/mnt/c/Users/tatat/python/moi/Tortue-du-futur/sim/run.py", line 363, in executer
+    sitl_res = self.sitl.pas_macro(self, t, dt, mode, cap_cmd, cible_pos if mode != "degrade" else None,
+                                   p_mot, s, capt, e, cap)
+  File "/mnt/c/Users/tatat/python/moi/Tortue-du-futur/sim/ardupilot_sitl.py", line 482, in pas_macro
+    self.demarrer(sim.lat, sim.lon, cap, premier=self.proc is None and self.b.demarrages == 0, gps=gps)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/c/Users/tatat/python/moi/Tortue-du-futur/sim/ardupilot_sitl.py", line 237, in demarrer
+    self._trames_vides(int(2 * self.rate))
+    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/c/Users/tatat/python/moi/Tortue-du-futur/sim/ardupilot_sitl.py", line 386, in _trames_vides
+    nouv, addr = self._recevoir()
+                 ~~~~~~~~~~~~~~^^
+  File "/mnt/c/Users/tatat/python/moi/Tortue-du-futur/sim/ardupilot_sitl.py", line 346, in _recevoir
+    raise RuntimeError(f"ArduPilot s'est arrêté (code {self.proc.returncode}), voir "
+                       f"{self.dossier / 'ardurover.log'}")
+RuntimeError: ArduPilot s'est arrêté (code 1), voir /home/tatat/sitl_travail/nuit/V_S15-P_1/ardurover.log
+  [32] V_S15=P graine 1 : RuntimeError: ArduPilot s'est arrêté (code 1), voir /home/tatat/sitl_travail/nuit/V_S15-P_1/ardurover.log (8 min ; 2.4 h écoulées)
+Traceback (most recent call last):
+  File "/mnt/c/Users/tatat/python/moi/Tortue-du-futur/sim/ardupilot_sitl.py", line 343, in _recevoir
+    data, addr = self.sock.recvfrom(512)
+                 ~~~~~~~~~~~~~~~~~~^^^^^
+TimeoutError: timed out
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/mnt/c/Users/tatat/python/moi/Tortue-du-futur/etudes/etude_campagne.py", line 271, in _mission
+    r = sim.executer()
+  File "/mnt/c/Users/tatat/python/moi/Tortue-du-futur/sim/run.py", line 363, in executer
+    sitl_res = self.sitl.pas_macro(self, t, dt, mode, cap_cmd, cible_pos if mode != "degrade" else None,
+                                   p_mot, s, capt, e, cap)
+  File "/mnt/c/Users/tatat/python/moi/Tortue-du-futur/sim/ardupilot_sitl.py", line 482, in pas_macro
+    self.demarrer(sim.lat, sim.lon, cap, premier=self.proc is None and self.b.demarrages == 0, gps=gps)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/c/Users/tatat/python/moi/Tortue-du-futur/sim/ardupilot_sitl.py", line 237, in demarrer
+    self._trames_vides(int(2 * self.rate))
+    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/c/Users/tatat/python/moi/Tortue-du-futur/sim/ardupilot_sitl.py", line 386, in _trames_vides
+    nouv, addr = self._recevoir()
+                 ~~~~~~~~~~~~~~^^
+  File "/mnt/c/Users/tatat/python/moi/Tortue-du-futur/sim/ardupilot_sitl.py", line 346, in _recevoir
+    raise RuntimeError(f"ArduPilot s'est arrêté (code {self.proc.returncode}), voir "
+                       f"{self.dossier / 'ardurover.log'}")
+RuntimeError: ArduPilot s'est arrêté (code 1), voir /home/tatat/sitl_travail/nuit/V_S8-P_S15-P_S19-P_1/ardurover.log
+  [33] V_S8=P_S15=P_S19=P graine 1 : RuntimeError: ArduPilot s'est arrêté (code 1), voir /home/tatat/sitl_travail/nuit/V_S8-P_S15-P_S19-P_1/ardurover.log (5 min ; 2.4 h écoulées)
+Traceback (most recent call last):
+  File "/mnt/c/Users/tatat/python/moi/Tortue-du-futur/sim/ardupilot_sitl.py", line 343, in _recevoir
+    data, addr = self.sock.recvfrom(512)
+                 ~~~~~~~~~~~~~~~~~~^^^^^
+TimeoutError: timed out
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/mnt/c/Users/tatat/python/moi/Tortue-du-futur/etudes/etude_campagne.py", line 271, in _mission
+    r = sim.executer()
+  File "/mnt/c/Users/tatat/python/moi/Tortue-du-futur/sim/run.py", line 363, in executer
+    sitl_res = self.sitl.pas_macro(self, t, dt, mode, cap_cmd, cible_pos if mode != "degrade" else None,
+                                   p_mot, s, capt, e, cap)
+  File "/mnt/c/Users/tatat/python/moi/Tortue-du-futur/sim/ardupilot_sitl.py", line 482, in pas_macro
+    self.demarrer(sim.lat, sim.lon, cap, premier=self.proc is None and self.b.demarrages == 0, gps=gps)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/c/Users/tatat/python/moi/Tortue-du-futur/sim/ardupilot_sitl.py", line 237, in demarrer
+    self._trames_vides(int(2 * self.rate))
+    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/c/Users/tatat/python/moi/Tortue-du-futur/sim/ardupilot_sitl.py", line 386, in _trames_vides
+    nouv, addr = self._recevoir()
+                 ~~~~~~~~~~~~~~^^
+  File "/mnt/c/Users/tatat/python/moi/Tortue-du-futur/sim/ardupilot_sitl.py", line 346, in _recevoir
+    raise RuntimeError(f"ArduPilot s'est arrêté (code {self.proc.returncode}), voir "
+                       f"{self.dossier / 'ardurover.log'}")
+RuntimeError: ArduPilot s'est arrêté (code 1), voir /home/tatat/sitl_travail/nuit/V_P12-A_1/ardurover.log
+  [34] V_P12=A graine 1 : RuntimeError: ArduPilot s'est arrêté (code 1), voir /home/tatat/sitl_travail/nuit/V_P12-A_1/ardurover.log (5 min ; 2.5 h écoulées)
+Traceback (most recent call last):
+  File "/mnt/c/Users/tatat/python/moi/Tortue-du-futur/sim/ardupilot_sitl.py", line 343, in _recevoir
+    data, addr = self.sock.recvfrom(512)
+                 ~~~~~~~~~~~~~~~~~~^^^^^
+TimeoutError: timed out
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/mnt/c/Users/tatat/python/moi/Tortue-du-futur/etudes/etude_campagne.py", line 271, in _mission
+    r = sim.executer()
+  File "/mnt/c/Users/tatat/python/moi/Tortue-du-futur/sim/run.py", line 363, in executer
+    sitl_res = self.sitl.pas_macro(self, t, dt, mode, cap_cmd, cible_pos if mode != "degrade" else None,
+                                   p_mot, s, capt, e, cap)
+  File "/mnt/c/Users/tatat/python/moi/Tortue-du-futur/sim/ardupilot_sitl.py", line 482, in pas_macro
+    self.demarrer(sim.lat, sim.lon, cap, premier=self.proc is None and self.b.demarrages == 0, gps=gps)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/c/Users/tatat/python/moi/Tortue-du-futur/sim/ardupilot_sitl.py", line 237, in demarrer
+    self._trames_vides(int(2 * self.rate))
+    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/c/Users/tatat/python/moi/Tortue-du-futur/sim/ardupilot_sitl.py", line 386, in _trames_vides
+    nouv, addr = self._recevoir()
+                 ~~~~~~~~~~~~~~^^
+  File "/mnt/c/Users/tatat/python/moi/Tortue-du-futur/sim/ardupilot_sitl.py", line 346, in _recevoir
+    raise RuntimeError(f"ArduPilot s'est arrêté (code {self.proc.returncode}), voir "
+                       f"{self.dossier / 'ardurover.log'}")
+RuntimeError: ArduPilot s'est arrêté (code 1), voir /home/tatat/sitl_travail/nuit/P_S8-V_1/ardurover.log
+  [35] P_S8=V graine 1 : RuntimeError: ArduPilot s'est arrêté (code 1), voir /home/tatat/sitl_travail/nuit/P_S8-V_1/ardurover.log (7 min ; 2.5 h écoulées)
+Traceback (most recent call last):
+  File "/mnt/c/Users/tatat/python/moi/Tortue-du-futur/sim/ardupilot_sitl.py", line 343, in _recevoir
+    data, addr = self.sock.recvfrom(512)
+                 ~~~~~~~~~~~~~~~~~~^^^^^
+TimeoutError: timed out
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/mnt/c/Users/tatat/python/moi/Tortue-du-futur/etudes/etude_campagne.py", line 271, in _mission
+    r = sim.executer()
+  File "/mnt/c/Users/tatat/python/moi/Tortue-du-futur/sim/run.py", line 363, in executer
+    sitl_res = self.sitl.pas_macro(self, t, dt, mode, cap_cmd, cible_pos if mode != "degrade" else None,
+                                   p_mot, s, capt, e, cap)
+  File "/mnt/c/Users/tatat/python/moi/Tortue-du-futur/sim/ardupilot_sitl.py", line 482, in pas_macro
+    self.demarrer(sim.lat, sim.lon, cap, premier=self.proc is None and self.b.demarrages == 0, gps=gps)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/c/Users/tatat/python/moi/Tortue-du-futur/sim/ardupilot_sitl.py", line 237, in demarrer
+    self._trames_vides(int(2 * self.rate))
+    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/c/Users/tatat/python/moi/Tortue-du-futur/sim/ardupilot_sitl.py", line 386, in _trames_vides
+    nouv, addr = self._recevoir()
+                 ~~~~~~~~~~~~~~^^
+  File "/mnt/c/Users/tatat/python/moi/Tortue-du-futur/sim/ardupilot_sitl.py", line 346, in _recevoir
+    raise RuntimeError(f"ArduPilot s'est arrêté (code {self.proc.returncode}), voir "
+                       f"{self.dossier / 'ardurover.log'}")
+RuntimeError: ArduPilot s'est arrêté (code 1), voir /home/tatat/sitl_travail/nuit/V_P12-P_1/ardurover.log
+  [36] V_P12=P graine 1 : RuntimeError: ArduPilot s'est arrêté (code 1), voir /home/tatat/sitl_travail/nuit/V_P12-P_1/ardurover.log (6 min ; 2.5 h écoulées)
+Traceback (most recent call last):
+  File "/mnt/c/Users/tatat/python/moi/Tortue-du-futur/sim/ardupilot_sitl.py", line 343, in _recevoir
+    data, addr = self.sock.recvfrom(512)
+                 ~~~~~~~~~~~~~~~~~~^^^^^
+TimeoutError: timed out
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/mnt/c/Users/tatat/python/moi/Tortue-du-futur/etudes/etude_campagne.py", line 271, in _mission
+    r = sim.executer()
+  File "/mnt/c/Users/tatat/python/moi/Tortue-du-futur/sim/run.py", line 363, in executer
+    sitl_res = self.sitl.pas_macro(self, t, dt, mode, cap_cmd, cible_pos if mode != "degrade" else None,
+                                   p_mot, s, capt, e, cap)
+  File "/mnt/c/Users/tatat/python/moi/Tortue-du-futur/sim/ardupilot_sitl.py", line 482, in pas_macro
+    self.demarrer(sim.lat, sim.lon, cap, premier=self.proc is None and self.b.demarrages == 0, gps=gps)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/c/Users/tatat/python/moi/Tortue-du-futur/sim/ardupilot_sitl.py", line 237, in demarrer
+    self._trames_vides(int(2 * self.rate))
+    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/c/Users/tatat/python/moi/Tortue-du-futur/sim/ardupilot_sitl.py", line 386, in _trames_vides
+    nouv, addr = self._recevoir()
+                 ~~~~~~~~~~~~~~^^
+  File "/mnt/c/Users/tatat/python/moi/Tortue-du-futur/sim/ardupilot_sitl.py", line 346, in _recevoir
+    raise RuntimeError(f"ArduPilot s'est arrêté (code {self.proc.returncode}), voir "
+                       f"{self.dossier / 'ardurover.log'}")
+RuntimeError: ArduPilot s'est arrêté (code 1), voir /home/tatat/sitl_travail/nuit/P_S7-V_1/ardurover.log
+  [37] P_S7=V graine 1 : RuntimeError: ArduPilot s'est arrêté (code 1), voir /home/tatat/sitl_travail/nuit/P_S7-V_1/ardurover.log (6 min ; 2.5 h écoulées)
+Traceback (most recent call last):
+  File "/mnt/c/Users/tatat/python/moi/Tortue-du-futur/sim/ardupilot_sitl.py", line 343, in _recevoir
+    data, addr = self.sock.recvfrom(512)
+                 ~~~~~~~~~~~~~~~~~~^^^^^
+TimeoutError: timed out
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/mnt/c/Users/tatat/python/moi/Tortue-du-futur/etudes/etude_campagne.py", line 271, in _mission
+    r = sim.executer()
+  File "/mnt/c/Users/tatat/python/moi/Tortue-du-futur/sim/run.py", line 363, in executer
+    sitl_res = self.sitl.pas_macro(self, t, dt, mode, cap_cmd, cible_pos if mode != "degrade" else None,
+                                   p_mot, s, capt, e, cap)
+  File "/mnt/c/Users/tatat/python/moi/Tortue-du-futur/sim/ardupilot_sitl.py", line 482, in pas_macro
+    self.demarrer(sim.lat, sim.lon, cap, premier=self.proc is None and self.b.demarrages == 0, gps=gps)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/c/Users/tatat/python/moi/Tortue-du-futur/sim/ardupilot_sitl.py", line 237, in demarrer
+    self._trames_vides(int(2 * self.rate))
+    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/c/Users/tatat/python/moi/Tortue-du-futur/sim/ardupilot_sitl.py", line 386, in _trames_vides
+    nouv, addr = self._recevoir()
+                 ~~~~~~~~~~~~~~^^
+  File "/mnt/c/Users/tatat/python/moi/Tortue-du-futur/sim/ardupilot_sitl.py", line 346, in _recevoir
+    raise RuntimeError(f"ArduPilot s'est arrêté (code {self.proc.returncode}), voir "
+                       f"{self.dossier / 'ardurover.log'}")
+RuntimeError: ArduPilot s'est arrêté (code 1), voir /home/tatat/sitl_travail/nuit/P_P12-V_1/ardurover.log
+  [38] P_P12=V graine 1 : RuntimeError: ArduPilot s'est arrêté (code 1), voir /home/tatat/sitl_travail/nuit/P_P12-V_1/ardurover.log (7 min ; 2.5 h écoulées)
+Traceback (most recent call last):
+  File "/mnt/c/Users/tatat/python/moi/Tortue-du-futur/sim/ardupilot_sitl.py", line 343, in _recevoir
+    data, addr = self.sock.recvfrom(512)
+                 ~~~~~~~~~~~~~~~~~~^^^^^
+TimeoutError: timed out
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/mnt/c/Users/tatat/python/moi/Tortue-du-futur/etudes/etude_campagne.py", line 271, in _mission
+    r = sim.executer()
+  File "/mnt/c/Users/tatat/python/moi/Tortue-du-futur/sim/run.py", line 363, in executer
+    sitl_res = self.sitl.pas_macro(self, t, dt, mode, cap_cmd, cible_pos if mode != "degrade" else None,
+                                   p_mot, s, capt, e, cap)
+  File "/mnt/c/Users/tatat/python/moi/Tortue-du-futur/sim/ardupilot_sitl.py", line 482, in pas_macro
+    self.demarrer(sim.lat, sim.lon, cap, premier=self.proc is None and self.b.demarrages == 0, gps=gps)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/c/Users/tatat/python/moi/Tortue-du-futur/sim/ardupilot_sitl.py", line 237, in demarrer
+    self._trames_vides(int(2 * self.rate))
+    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/c/Users/tatat/python/moi/Tortue-du-futur/sim/ardupilot_sitl.py", line 386, in _trames_vides
+    nouv, addr = self._recevoir()
+                 ~~~~~~~~~~~~~~^^
+  File "/mnt/c/Users/tatat/python/moi/Tortue-du-futur/sim/ardupilot_sitl.py", line 346, in _recevoir
+    raise RuntimeError(f"ArduPilot s'est arrêté (code {self.proc.returncode}), voir "
+                       f"{self.dossier / 'ardurover.log'}")
+RuntimeError: ArduPilot s'est arrêté (code 1), voir /home/tatat/sitl_travail/nuit/P_P9-V_P10-V_P12-V_1/ardurover.log
+  [39] P_P9=V_P10=V_P12=V graine 1 : RuntimeError: ArduPilot s'est arrêté (code 1), voir /home/tatat/sitl_travail/nuit/P_P9-V_P10-V_P12-V_1/ardurover.log (6 min ; 2.5 h écoulées)
+Traceback (most recent call last):
+  File "/mnt/c/Users/tatat/python/moi/Tortue-du-futur/sim/ardupilot_sitl.py", line 343, in _recevoir
+    data, addr = self.sock.recvfrom(512)
+                 ~~~~~~~~~~~~~~~~~~^^^^^
+TimeoutError: timed out
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/mnt/c/Users/tatat/python/moi/Tortue-du-futur/etudes/etude_campagne.py", line 271, in _mission
+    r = sim.executer()
+  File "/mnt/c/Users/tatat/python/moi/Tortue-du-futur/sim/run.py", line 363, in executer
+    sitl_res = self.sitl.pas_macro(self, t, dt, mode, cap_cmd, cible_pos if mode != "degrade" else None,
+                                   p_mot, s, capt, e, cap)
+  File "/mnt/c/Users/tatat/python/moi/Tortue-du-futur/sim/ardupilot_sitl.py", line 482, in pas_macro
+    self.demarrer(sim.lat, sim.lon, cap, premier=self.proc is None and self.b.demarrages == 0, gps=gps)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/c/Users/tatat/python/moi/Tortue-du-futur/sim/ardupilot_sitl.py", line 237, in demarrer
+    self._trames_vides(int(2 * self.rate))
+    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/c/Users/tatat/python/moi/Tortue-du-futur/sim/ardupilot_sitl.py", line 386, in _trames_vides
+    nouv, addr = self._recevoir()
+                 ~~~~~~~~~~~~~~^^
+  File "/mnt/c/Users/tatat/python/moi/Tortue-du-futur/sim/ardupilot_sitl.py", line 346, in _recevoir
+    raise RuntimeError(f"ArduPilot s'est arrêté (code {self.proc.returncode}), voir "
+                       f"{self.dossier / 'ardurover.log'}")
+RuntimeError: ArduPilot s'est arrêté (code 1), voir /home/tatat/sitl_travail/nuit/V_S8-A_S15-A_S19-A_1/ardurover.log
+  [40] V_S8=A_S15=A_S19=A graine 1 : RuntimeError: ArduPilot s'est arrêté (code 1), voir /home/tatat/sitl_travail/nuit/V_S8-A_S15-A_S19-A_1/ardurover.log (5 min ; 2.5 h écoulées)
+CAMPAGNE TERMINÉE en 2.5 h : /mnt/c/Users/tatat/python/moi/Tortue-du-futur/out/campagne/nuit/rapport.md
+Étape 1 : 204 configs, 0 à calculer × 500 runs
+Éléments les plus influents : {'S': (['S8', 'S7', 'S17', 'S6', 'S3', 'S14', 'S9', 'S2'], ['S8', 'S19', 'S15', 'S5', 'S1', 'S13', 'S9', 'S4']), 'P': (['P12', 'P9', 'P10', 'P6', 'P25', 'P2', 'P15', 'P11'], ['P12', 'P24', 'P23', 'P17', 'P14', 'P6', 'P16', 'P13'])}
+Étape 2 : 114 configs, 0 à calculer × 500 runs
+Étapes rapides terminées en 0 min : /mnt/c/Users/tatat/python/moi/Tortue-du-futur/out/campagne/nuit/rapport.md
+Étape 3 : 38 missions SITL, 8 en parallèle
+  [3] P graine 0 : logiciel au jour 9.6 (7 min ; 0.1 h écoulées)
+  [4] V_S8=P graine 0 : perdu_filet au jour 25.0 (23 min ; 0.4 h écoulées)
+  [5] P_S7=V_S8=V_S17=V graine 0 : logiciel au jour 22.0 (33 min ; 0.6 h écoulées)
+  [6] P_S3=V_S6=V_S7=V_S8=V_S14=V_S17=V graine 0 : logiciel au jour 22.0 (34 min ; 0.6 h écoulées)
+  [7] P_S7=V graine 0 : logiciel au jour 9.6 (10 min ; 0.7 h écoulées)
+  [8] V graine 0 : fin_donnees au jour 30.0 (63 min ; 1.1 h écoulées)
+  [9] V_S19=P graine 0 : fin_donnees au jour 30.0 (63 min ; 1.1 h écoulées)
+  [10] V_P1=P graine 0 : fin_donnees au jour 30.0 (64 min ; 1.1 h écoulées)
+  [11] V_P2=P graine 0 : fin_donnees au jour 30.0 (64 min ; 1.1 h écoulées)
+  [12] P_S8=V graine 0 : logiciel au jour 19.0 (32 min ; 1.1 h écoulées)
+  [13] V_S15=P graine 0 : fin_donnees au jour 30.0 (64 min ; 1.2 h écoulées)
+  [14] V_P12=P graine 0 : perdu_filet au jour 25.0 (27 min ; 1.2 h écoulées)
+  [15] V_S8=P_S15=P_S19=P graine 0 : capture au jour 19.2 (18 min ; 1.4 h écoulées)
+  [16] V_S8=A graine 0 : fin_donnees au jour 30.0 (60 min ; 1.4 h écoulées)
+  [17] P graine 1 : navigation au jour 10.3 (13 min ; 1.4 h écoulées)
+  [18] P_P12=V graine 0 : logiciel au jour 15.1 (21 min ; 1.4 h écoulées)
+  [19] P_P9=V_P10=V_P12=V graine 0 : logiciel au jour 15.1 (21 min ; 1.4 h écoulées)
+  [20] A graine 1 : navigation au jour 2.0 (24 min ; 1.8 h écoulées)
+  [21] C graine 1 : navigation au jour 2.0 (33 min ; 1.9 h écoulées)
+  [22] V_P12=A graine 0 : fin_donnees au jour 30.0 (62 min ; 2.1 h écoulées)
+  [23] V_S8=A_S15=A_S19=A graine 0 : fin_donnees au jour 30.0 (65 min ; 2.2 h écoulées)
+  [24] V_S8=P graine 1 : capture au jour 20.4 (23 min ; 2.3 h écoulées)
+  [25] V graine 1 : fin_donnees au jour 30.0 (70 min ; 2.4 h écoulées)
+  [26] V_P1=P graine 1 : fin_donnees au jour 30.0 (71 min ; 2.6 h écoulées)
+  [27] V_P2=P graine 1 : fin_donnees au jour 30.0 (73 min ; 2.6 h écoulées)
+  [28] P_S7=V graine 1 : navigation au jour 10.3 (13 min ; 2.8 h écoulées)
+  [29] V_P12=P graine 1 : capture au jour 20.4 (22 min ; 3.0 h écoulées)
+  [30] V_S19=P graine 1 : fin_donnees au jour 30.0 (67 min ; 3.2 h écoulées)
+  [31] P_S7=V_S8=V_S17=V graine 1 : navigation au jour 10.3 (111 min ; 3.3 h écoulées)
+  [32] V_S15=P graine 1 : fin_donnees au jour 30.0 (67 min ; 3.3 h écoulées)
+  [33] V_S8=A graine 1 : fin_donnees au jour 30.0 (60 min ; 3.3 h écoulées)
+  [34] V_S8=P_S15=P_S19=P graine 1 : capture au jour 19.3 (18 min ; 3.5 h écoulées)
+  [35] P_S3=V_S6=V_S7=V_S8=V_S14=V_S17=V graine 1 : navigation au jour 10.3 (107 min ; 3.6 h écoulées)
+  [36] V_P12=A graine 1 : fin_donnees au jour 30.0 (54 min ; 3.7 h écoulées)
+  [37] P_S8=V graine 1 : navigation au jour 10.3 (96 min ; 4.0 h écoulées)
+  [38] V_S8=A_S15=A_S19=A graine 1 : fin_donnees au jour 30.0 (50 min ; 4.1 h écoulées)
+  [39] P_P12=V graine 1 : navigation au jour 10.3 (84 min ; 4.4 h écoulées)
+  [40] P_P9=V_P10=V_P12=V graine 1 : navigation au jour 10.3 (80 min ; 4.6 h écoulées)
+CAMPAGNE TERMINÉE en 4.6 h : /mnt/c/Users/tatat/python/moi/Tortue-du-futur/out/campagne/nuit/rapport.md

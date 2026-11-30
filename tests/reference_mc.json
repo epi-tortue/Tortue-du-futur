@@ -10,8 +10,7 @@
     "P16",
     "P17",
     "P27",
-    "P6",
-    "P9"
+    "P6"
    ]
   },
   {
@@ -46,19 +45,19 @@
    "jours": 0.479167,
    "cause": "P17",
    "problemes": [
-    "P17",
-    "P9"
+    "P17"
    ]
   },
   {
    "jeu": 4,
    "graine": 202604000,
-   "fin": "disqualification",
-   "jours": 20.645833,
-   "cause": "P12",
+   "fin": "capture",
+   "jours": 15.666667,
+   "cause": "P24",
    "problemes": [
     "P12",
     "P2",
+    "P24",
     "P9"
    ]
   },
@@ -69,8 +68,7 @@
    "jours": 0.520833,
    "cause": "P18",
    "problemes": [
-    "P15",
-    "P9"
+    "P15"
    ]
   }
  ],
@@ -78,29 +76,53 @@
   {
    "jeu": 0,
    "graine": 202600000,
-   "fin": "arrivee",
-   "jours": 45.5625,
-   "cause": null,
+   "fin": "perdu_filet",
+   "jours": 19.479167,
+   "cause": "P24",
    "problemes": [
     "P2",
-    "P24"
+    "P23",
+    "P24",
+    "P6"
    ]
   },
   {
    "jeu": 1,
    "graine": 202601000,
-   "fin": "arrivee",
-   "jours": 45.583333,
-   "cause": null,
+   "fin": "capture",
+   "jours": 17.541667,
+   "cause": "P24",
    "problemes": [
-    "P2"
+    "P23",
+    "P24"
    ]
   },
   {
    "jeu": 2,
    "graine": 202602000,
    "fin": "capture",
-   "jours": 44.479167,
+   "jours": 14.541667,
+   "cause": "P24",
+   "problemes": [
+    "P24"
+   ]
+  },
+  {
+   "jeu": 3,
+   "graine": 202603000,
+   "fin": "capture",
+   "jours": 20.5,
+   "cause": "P24",
+   "problemes": [
+    "P23",
+    "P24"
+   ]
+  },
+  {
+   "jeu": 4,
+   "graine": 202604000,
+   "fin": "capture",
+   "jours": 16.604167,
    "cause": "P24",
    "problemes": [
     "P2",
@@ -108,96 +130,83 @@
    ]
   },
   {
-   "jeu": 3,
-   "graine": 202603000,
-   "fin": "arrivee",
-   "jours": 45.625,
-   "cause": null,
-   "problemes": [
-    "P2",
-    "P24"
-   ]
-  },
-  {
-   "jeu": 4,
-   "graine": 202604000,
-   "fin": "arrivee",
-   "jours": 45.520833,
-   "cause": null,
-   "problemes": [
-    "P2"
-   ]
-  },
-  {
    "jeu": 5,
    "graine": 202605000,
-   "fin": "arrivee",
-   "jours": 45.520833,
-   "cause": null,
-   "problemes": []
+   "fin": "capture",
+   "jours": 19.0625,
+   "cause": "P24",
+   "problemes": [
+    "P24"
+   ]
   }
  ],
  "ancien": [
   {
    "jeu": 0,
    "graine": 202600000,
-   "fin": "arrivee",
-   "jours": 48.145833,
-   "cause": null,
+   "fin": "perdu_filet",
+   "jours": 22.979167,
+   "cause": "P24",
    "problemes": [
-    "P16",
     "P2",
-    "P24"
+    "P23",
+    "P24",
+    "P6"
    ]
   },
   {
    "jeu": 1,
    "graine": 202601000,
-   "fin": "arrivee",
-   "jours": 47.791667,
-   "cause": null,
+   "fin": "capture",
+   "jours": 12.916667,
+   "cause": "P24",
    "problemes": [
-    "P2"
+    "P23",
+    "P24"
    ]
   },
   {
    "jeu": 2,
    "graine": 202602000,
-   "fin": "arrivee",
-   "jours": 45.125,
-   "cause": null,
+   "fin": "capture",
+   "jours": 10.416667,
+   "cause": "P24",
    "problemes": [
-    "P2"
+    "P24"
    ]
   },
   {
    "jeu": 3,
    "graine": 202603000,
-   "fin": "arrivee",
-   "jours": 47.875,
-   "cause": null,
+   "fin": "capture",
+   "jours": 24.625,
+   "cause": "P24",
    "problemes": [
     "P2",
+    "P23",
     "P24"
    ]
   },
   {
    "jeu": 4,
    "graine": 202604000,
-   "fin": "arrivee",
-   "jours": 47.791667,
-   "cause": null,
+   "fin": "capture",
+   "jours": 12.25,
+   "cause": "P24",
    "problemes": [
-    "P2"
+    "P2",
+    "P24"
    ]
   },
   {
    "jeu": 5,
    "graine": 202605000,
-   "fin": "arrivee",
-   "jours": 47.770833,
-   "cause": null,
-   "problemes": []
+   "fin": "capture",
+   "jours": 20.666667,
+   "cause": "P24",
+   "problemes": [
+    "P24"
+   ]
   }
  ]
 }

@@ -120,8 +120,10 @@ class Simulation:
             self.densites = densites
 
     # ==================================================================
-    def sol(self, s):
-        return self.cfg["solutions"].get(s, "absente")
+    def sol(self, s, pid=None):
+        """État de la solution `s`, éventuellement forcé pour le problème `pid` (niveaux_problemes) [H80]."""
+        force = (self.cfg.get("niveaux_problemes") or {}).get(pid)
+        return force if force is not None else self.cfg["solutions"].get(s, "absente")
 
     def _ev(self, type_, texte, pid=None, gravite=1, t=None):
         self.evts.append(Evenement(self.t if t is None else t, self.lat, self.lon, type_, texte, pid, gravite))
@@ -168,7 +170,7 @@ class Simulation:
         # --- sous-systèmes ---------------------------------------------------
         e0 = self.env.echantillon(t0, self.lat, self.lon)
         bat = EN.Batterie.depuis_config(cfg, float(e0["sst"]) + cfg["bateau"]["batterie"]["delta_t_sur_mer_c"])
-        gest = EN.GestionEnergie(self.sol("S8"), cfg)
+        gest = EN.GestionEnergie(self.sol("S8", "P12"), cfg)
         capt = Capteurs(cfg, self.aleas)
         est = None
         if self.modules["estimateur"]:
@@ -186,7 +188,7 @@ class Simulation:
             mP18 = R.multiplicateur("P18")
             capt.mult_gps = capt.mult_compas = P15 * mP18
 
-        s = dict(calc="ok", gel_permanent=False, moteur_hs=False, helice=False, barre="ok", circuits=2 if self.sol("S6") != "absente" else 1,
+        s = dict(calc="ok", gel_permanent=False, moteur_hs=False, helice=False, barre="ok", circuits=2 if self.sol("S6", "P10") != "absente" else 1,
                  circuits_ok=None, iridium=True, reception=True, chavire=False, t_chavire=None, drains=False,
                  bug_cap=None, blocage_moteur=False, failsafe=False, fouling=0.0, redemarrages=0, voie_eau=0.0,
                  p_moteur_gel=0.0, cap_gel=None, perte_vmg=0.0, t_bug=0.0, t_failsafe=0.0)
@@ -194,7 +196,7 @@ class Simulation:
         balise = False
         if R is not None:
             balise = R.tirage("balise_fiable") < R.param_solution("P27", "balise_fiable", "S18")
-        ais_ok = self.sol("S15") != "absente"
+        ais_ok = self.sol("S15", "P22") != "absente"
         t_rapport = t0
         silence_cumul = 0.0
         disq = False
@@ -348,7 +350,7 @@ class Simulation:
                     p_mot = s["p_moteur_gel"]
                 elif not gouvernable:
                     # sans gouverne : S10 coupe le moteur ; sans S10 le moteur tourne en rond
-                    p_mot = 0.0 if self.sol("S10") != "absente" else gest.p_moteur(soc, hotel, 1.0, p_pv)
+                    p_mot = 0.0 if self.sol("S10", "P16") != "absente" else gest.p_moteur(soc, hotel, 1.0, p_pv)
                 else:
                     p_mot = gest.p_moteur(soc, hotel, fraction, p_pv)
                 if gest.delestage >= 2 and mode not in ("gel",):
@@ -373,7 +375,7 @@ class Simulation:
                 surplus = p_pv - hotel - p_mot
                 p_heat = EN.puissance_chauffage(cfg, bat, t_env, surplus) if s["calc"] != "eteint" else 0.0
                 net = p_pv - hotel - p_mot - p_heat
-                interdire_froid = self.sol("S6") != "absente"
+                interdire_froid = self.sol("S6", "P11") != "absente"
                 lim_av = bat.limite_charge_w(interdire_froid)
                 p_abs, p_ecr, froid = bat.echanger(net, dt, interdire_froid)
                 if net > 0 and p_ecr > 0 and lim_av < net:
@@ -738,7 +740,7 @@ class Simulation:
             p_red = R.proba_redressement(s["drains"])
             if R.tirage("redressement") < p_red:
                 self._ev(pid, f"Chavirage par mer forte ; le bateau se redresse "
-                         f"({'ailes inondables' if self.sol('S1') != 'absente' else 'par chance'})", pid, 1)
+                         f"({'ailes inondables' if self.sol('S1', 'P2') != 'absente' else 'par chance'})", pid, 1)
             else:
                 s["chavire"] = True
                 s["t_chavire"] = self.t
@@ -770,7 +772,7 @@ class Simulation:
                 self._ev(pid, f"{titre} : un circuit solaire/MPPT tombe en panne (reste {reste}/{s['circuits']})",
                          pid, 2 if reste == 0 else 1)
         elif c == "perte_capacite":
-            bat.facteur_sante *= 0.5 if self.sol("S6") != "absente" else 0.05
+            bat.facteur_sante *= 0.5 if self.sol("S6", "P11") != "absente" else 0.05
             bat.e_wh = min(bat.e_wh, bat.cap_eff)
             self._ev(pid, f"{titre} : défaillance de cellule, capacité ramenée à {100 * bat.facteur_sante:.0f} %",
                      pid, 2)
@@ -884,8 +886,8 @@ class Simulation:
     def _rencontre_peche(self, s, R, pid):
         P = R.reg["problemes"]["P24"]
         iss = P["issues"]
-        m_eng = R.jeu.mult[("P24", "S1", self.sol("S1"))] * R.jeu.mult[("P24", "S16", self.sol("S16"))] * \
-            R.jeu.mult[("P24", "S4", self.sol("S4"))]
+        m_eng = R.jeu.mult[("P24", "S1", self.sol("S1", "P24"))] * R.jeu.mult[("P24", "S16", self.sol("S16", "P24"))] * \
+            R.jeu.mult[("P24", "S4", self.sol("S4", "P24"))]
         p_eng = min(0.9, iss["engagement"] * m_eng)
         p_rec = iss["recupere"]
         u = R.tirage("rencontre")

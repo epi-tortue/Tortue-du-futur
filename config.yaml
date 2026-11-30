@@ -6,11 +6,12 @@
 mission:
   start: "2026-01-01T12:00:00Z"      # écrasable : python main.py --start 2026-06-15
   max_days: 300                      # borne dure ; tronquée à la fin des données
-  # Départ conforme au règlement Microtransat (D.4) : >= 40 nm d'approche
-  # autonome avant la ligne de départ Ouest (48N 47W – 45,5N 47W). [H01]
-  depart: {lat: 47.0, lon: -48.0}
-  # Zone cible : cercle de 25 km choisi sur la ligne Est (règle D.1). [H02]
-  arrivee: {lat: 52.0, lon: -16.0, rayon_km: 25.0}
+  # Traversée d'est en ouest (Irlande -> Terre-Neuve). Largage à l'ouest de
+  # l'Irlande, sur le segment 55N–51N par 16W de la ligne Est. [H01]
+  depart: {lat: 52.0, lon: -16.0}
+  # Zone cible : cercle de 25 km au large de Terre-Neuve, 40 nm au-delà de la
+  # ligne Ouest (48N 47W – 45,5N 47W). [H02]
+  arrivee: {lat: 47.0, lon: -48.0, rayon_km: 25.0}
   comparaison_ete: "2026-06-15T12:00:00Z"
 
 # Lignes officielles (microtransat.org, règles en vigueur, section D)
@@ -189,9 +190,10 @@ navigation:
   compas_detection_n: 6              # incohérences consécutives -> alerte biais
   seuil_degrade_km: 20.0             # largeur de boîte -> mode dégradé (cap fixe, économie)
   seuil_derive_km: 100.0             # largeur de boîte -> dérive contrôlée (attente d'un fix)
-  cap_degrade_deg: 75.0              # cap compas tenu en mode dégradé (ENE)
+  cap_degrade_deg: 255.0             # cap compas tenu en mode dégradé (OSO)
   fraction_puissance_degrade: 0.5
-  # Approche du cercle d'arrivée [H75] : près de l'Irlande, vent et courant portent au nord-est.
+  # Approche du cercle d'arrivée [H75] : stratégie mise au point pour une arrivée près de l'Irlande
+  # (vent et courant vers le nord-est) ; pas encore réévaluée pour une arrivée près de Terre-Neuve.
   approche:
     strategie: bord_sud              # bord_sud (défaut) | centre (ancien comportement)
     fraction_rayon: 0.6              # point visé : 0,6 rayon au sud du centre (15 km), donc dans le cercle
@@ -240,6 +242,10 @@ solutions:
   S19: absente  # stratégie de route
   S20: absente  # démarche progressive
 
+# [H80] Force le niveau d'UN problème (P1–P28), sans toucher aux autres problèmes qui partagent la même
+# solution. Exemple : {P1: validee, P2: partielle}. Vide = chaque problème suit ses solutions.
+niveaux_problemes: {}
+
 # Calibration (question C) : l'historique Microtransat correspond à des
 # solutions "partielles" en moyenne -> "absente" est pire que l'historique.
 calibration:
@@ -247,9 +253,9 @@ calibration:
 
 analyses:
   chauffage_ensemble: 8             # largages décalés de 6 h pour l'analyse du chauffage
-  # [H73] route proche des côtes pour l'étude des captures (python main.py peche) : départ au large de
-  # St John's (Terre-Neuve), comme les tentatives historiques, à travers les Grands Bancs
-  route_cotiere: {depart: {lat: 47.6, lon: -52.4}}
+  # [H73] route proche des côtes pour l'étude des captures (python main.py peche) : arrivée au large de
+  # St John's (Terre-Neuve), à travers les Grands Bancs comme les tentatives historiques
+  route_cotiere: {arrivee: {lat: 47.6, lon: -52.4}}
 
 # ---------------------------------------------------------------------
 # ArduPilot SITL (python main.py ardupilot) : le vrai firmware Rover pilote le bateau [H79].

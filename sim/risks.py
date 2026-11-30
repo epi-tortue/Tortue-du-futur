@@ -289,6 +289,10 @@ class Registre:
 
     def __post_init__(self):
         self._mult = {}
+        self._niveaux_pb = dict(self.cfg.get("niveaux_problemes") or {})
+        for pid, niv in self._niveaux_pb.items():
+            if pid not in self.reg["problemes"] or niv not in ETATS:
+                raise ValueError(f"niveaux_problemes : {pid}: {niv!r} invalide (P1–P28 ; {', '.join(ETATS)})")
         prm = self.reg["problemes"]["P2"].get("chavirage") or {"modele": "hs4"}
         self._chav = prm
         self._chav_L = float(self.cfg["bateau"]["coque"]["L"])
@@ -304,8 +308,11 @@ class Registre:
         self._pids_actifs = [pid for pid, P in self.reg["problemes"].items()
                              if self.jeu.taux_base[pid] > 0 and P["modulateur"] not in ("peche", "collision")]
 
-    def etat(self, s):
-        return self.cfg["solutions"].get(s, "absente")
+    def etat(self, s, pid=None):
+        """État de la solution `s`. Pour le problème `pid`, `cfg["niveaux_problemes"][pid]`, s'il existe,
+        remplace cet état : on règle un problème sans toucher aux autres qui partagent la solution [H80]."""
+        force = self._niveaux_pb.get(pid)
+        return force if force is not None else self.cfg["solutions"].get(s, "absente")
 
     def facteur_chavirage(self, ctx) -> float:
         """Taux de chavirage rapporté à celui de l'état de mer de référence [H71]."""
@@ -337,7 +344,7 @@ class Registre:
         P = self.reg["problemes"][pid]
         m = 1.0
         for s in P["solutions"]:
-            m *= self.jeu.mult[(pid, s, self.etat(s))]
+            m *= self.jeu.mult[(pid, s, self.etat(s, pid))]
         if P["domaine"] in self.reg["validation_globale"]["domaines"]:
             m *= self.jeu.globaux[("S13", self.etat("S13"))]
         if P["domaine"] in self.reg["demarche_progressive"]["domaines"]:
@@ -349,11 +356,11 @@ class Registre:
         P = self.reg["problemes"][pid]
         val = P[cle]
         if isinstance(val, dict) and set(val) >= set(ETATS):
-            return val[self.etat(P["solutions"][0])]
+            return val[self.etat(P["solutions"][0], pid)]
         return val
 
     def param_solution(self, pid, cle, solution):
-        return self.reg["problemes"][pid][cle][self.etat(solution)]
+        return self.reg["problemes"][pid][cle][self.etat(solution, pid)]
 
     # ------------------------------------------------------------------
     def taux(self, pid, ctx) -> float:
@@ -393,14 +400,14 @@ class Registre:
         return base * f * self.multiplicateur(pid)
 
     def taux_rencontre_peche(self, ctx) -> float:
-        m = self.jeu.mult[("P24", "S19", self.etat("S19"))]
+        m = self.jeu.mult[("P24", "S19", self.etat("S19", "P24"))]
         return self.jeu.taux_rencontre_ref * ctx["peche"] / max(self.jeu.densite_ref, 1e-9) * m * self._f_peche
 
     def taux_collision(self, ctx) -> float:
         r = self.reg["rencontres"]
         rho = ctx["commerce"] / 730.0                     # navires / km² (présence moyenne)
         par_h = rho * 2 * r["largeur_collision_m"] / 1000.0 * r["vitesse_navire_kmh"]
-        evit = r["evitement_ais"][self.etat("S15")]
+        evit = r["evitement_ais"][self.etat("S15", "P22")]
         return par_h * 24.0 * (1 - evit) * self.multiplicateur("P22")
 
     # ------------------------------------------------------------------

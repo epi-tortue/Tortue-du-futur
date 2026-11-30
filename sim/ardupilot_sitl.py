@@ -271,7 +271,10 @@ class PiloteSITL:
                 self.proc.wait(5)
             except Exception:
                 try:
+                    # SITL, bloqué en attente de trame, ignore SIGTERM : attendre la fin réelle après SIGKILL,
+                    # sinon le redémarrage trouve le port TCP encore occupé
                     os.killpg(self.proc.pid, signal.SIGKILL)
+                    self.proc.wait(30)
                 except Exception:
                     pass
         self.proc = None
