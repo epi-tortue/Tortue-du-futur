@@ -187,3 +187,16 @@ out/morris/, out/degradation/   une étude par dossier <etiquette>/
 out/ardupilot/    journaux de SITL ; out/taches/ : journaux des tâches lancées depuis l'interface
 out/archive/      anciens résultats (avant H78), journaux de téléchargement, profils et diagnostics
 ```
+
+# Utilisation de l'ia 
+
+Le code et la documentation sont écrits presque entièrement par une IA (Claude Code). Les idées, les remises en question et l'organisation du projet viennent de moi. Je ne peux pas encore vérifier moi-même les calculs ni le code.
+
+Des garde-fous sont en place, consultables dans le code source :
+- des tests automatiques, dont un test de non-régression ;
+- un journal qui liste les choix faits par l'IA sans validation humaine ;
+- des hypothèses regroupées et commentées dans `params.py`.
+
+Rien n'est encore validé dans la réalité. La prochaine étape est une maquette 1:3 dont les résultats sont prédits à l'avance : si elle les contredit, nous saurons que le modèle se trompe.
+
+Toute relecture est la bienvenue ! ^^ 
